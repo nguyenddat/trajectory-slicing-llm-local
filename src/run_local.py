@@ -104,6 +104,7 @@ ALL_AT_ONCE_BACKLOG = {
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", help="Exact Ollama model tag")
+    parser.add_argument("--url", default=OLLAMA_URL, help="Ollama base URL (default: http://localhost:11434)")
     parser.add_argument("--dryrun", action="store_true", help="Show resume counts without Ollama or file writes")
     return parser.parse_args()
 
@@ -386,8 +387,8 @@ def main() -> None:
                 fcntl.flock(lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError as error:
                 raise RuntimeError(f"Another runner is writing to {results_dir}") from error
-        check_gpu(model_name, OLLAMA_URL, context_length)
-        configure_ollama(OLLAMA_URL, context_length)
+        check_gpu(model_name, args.url, context_length)
+        configure_ollama(args.url, context_length)
     failed_samples = 0
     total_pending = 0
 

@@ -17,14 +17,29 @@ from method_slicing.fixed_step import FixedStepSlicing
 
 
 class LocalRunnerTests(unittest.TestCase):
-    def test_cli_accepts_only_model_and_dryrun(self):
+    def test_cli_accepts_model_url_and_dryrun(self):
         with patch.object(sys, "argv", ["run_local.py", "qwen3:32b", "--dryrun"]):
-            self.assertEqual(vars(run_local.parse_args()), {"model": "qwen3:32b", "dryrun": True})
-        for option in ("--model", "--url", "--context-length", "--allow-fresh", "--check-gpu", "--dry-run"):
+            self.assertEqual(vars(run_local.parse_args()), {"model": "qwen3:32b", "url": "http://localhost:11434", "dryrun": True})
+        for option in ("--model", "--context-length", "--allow-fresh", "--check-gpu", "--dry-run"):
             with self.subTest(option=option), patch.object(sys, "argv", ["run_local.py", "test", option]), contextlib.redirect_stderr(io.StringIO()):
                 with self.assertRaises(SystemExit) as error:
                     run_local.parse_args()
                 self.assertEqual(error.exception.code, 2)
+
+    def test_custom_url_reaches_gpu_check_and_model_setup(self):
+        url = "http://gpu-server:11434"
+        with tempfile.TemporaryDirectory() as directory:
+            with (
+                patch.object(run_local, "PROJECT_ROOT", Path(directory)),
+                patch.object(run_local, "load_samples", return_value=[]),
+                patch.object(run_local, "check_gpu") as check_gpu,
+                patch.object(run_local, "configure_ollama") as configure,
+                patch.object(sys, "argv", ["run_local.py", "test", "--url", url]),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                run_local.main()
+            check_gpu.assert_called_once_with("test", url, 32768)
+            configure.assert_called_once_with(url, 32768)
 
     def test_fresh_dryrun_does_not_create_outputs(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -32,7 +47,7 @@ class LocalRunnerTests(unittest.TestCase):
             with (
                 patch.object(run_local, "PROJECT_ROOT", root),
                 patch.object(run_local, "load_samples", return_value=[]),
-                patch.object(sys, "argv", ["run_local.py", "test", "--dryrun"]),
+                patch.object(sys, "argv", ["run_local.py", "test", "--url", "http://gpu-server:11434", "--dryrun"]),
                 patch.object(run_local, "check_gpu", side_effect=AssertionError("GPU during dryrun")),
                 contextlib.redirect_stdout(io.StringIO()),
             ):

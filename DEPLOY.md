@@ -81,7 +81,10 @@ volume `trajectory-slicing-ollama-models`, rồi chạy job. Kết quả đượ
 vào thư mục `outputs/` của project trên máy host. Khi job kết thúc hoặc lỗi,
 container Ollama được dừng; model trong volume và checkpoint trên host vẫn còn.
 
-CLI chỉ nhận tên model và `--dryrun`. Context mặc định: Qwen 32768,
+CLI nhận tên model, `--url` và `--dryrun`. URL mặc định là
+`http://localhost:11434`; dùng `python src/run_local.py MODEL --url URL` hoặc
+`bash run-docker.sh MODEL --url URL` khi kết nối Ollama bên ngoài.
+`run-with-gpu.sh` tự quản lý Ollama nên không nhận `--url`. Context mặc định: Qwen 32768,
 DeepSeek 131072, GLM 202752; sửa `DEFAULT_CONTEXT_LENGTHS` trong
 `src/run_local.py` nếu cần đổi. Context lớn cần thêm VRAM; runner kiểm tra
 model có thực sự dùng VRAM trước khi bắt đầu xử lý sample.

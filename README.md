@@ -89,7 +89,7 @@ mất kết nối giữa chừng, job dừng và giữ checkpoint hiện có. M�
 để tránh hai runner cùng ghi một bộ kết quả. Container tự thoát khi quét xong;
 nếu vẫn còn sample `failed`, lệnh trả mã lỗi khác 0.
 
-CLI chỉ nhận tên model và tùy chọn `--dryrun`. Ollama dùng địa chỉ cố định
+CLI nhận tên model, tùy chọn `--url` và `--dryrun`. URL mặc định là
 `http://localhost:11434`. Context được chọn theo model: Qwen `32768`, DeepSeek
 `131072`, GLM `202752`; model khác dùng `32768`. Context lớn cần thêm VRAM.
 Tên model phải khớp chính xác với model có trong Ollama. Chạy thật luôn kiểm
@@ -138,6 +138,14 @@ không cần Ollama hay GPU:
 
 ```bash
 python src/run_local.py qwen3:32b --dryrun
+```
+
+Để dùng Ollama trên máy khác, truyền `--url` khi chạy trực tiếp hoặc dùng
+`run-docker.sh` (script `run-with-gpu.sh` tự quản lý Ollama riêng):
+
+```bash
+python src/run_local.py qwen3:32b --url http://gpu-server:11434
+bash run-docker.sh qwen3:32b --url http://gpu-server:11434
 ```
 
 Sau khi cập nhật code, build lại Docker image trước khi dùng các script Docker.
