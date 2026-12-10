@@ -2,37 +2,18 @@
 set -euo pipefail
 
 project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-runner_args=("$@")
-model=""
-for ((i = 0; i < ${#runner_args[@]}; i++)); do
-  case "${runner_args[i]}" in
-    --model)
-      if ((i + 1 >= ${#runner_args[@]})); then
-        echo "--model needs an Ollama model tag" >&2
-        exit 2
-      fi
-      model="${runner_args[i + 1]}"
-      ;;
-    --url)
-      echo "This script provides its own Ollama URL; use run-docker.sh for an external Ollama server" >&2
-      exit 2
-      ;;
-  esac
-done
-if [[ -z "$model" ]]; then
-  echo "Usage: bash run-with-gpu.sh --model MODEL [--context-length N]" >&2
+if (( $# < 1 || $# > 2 )) || [[ "$1" == -* ]] || { (( $# == 2 )) && [[ "$2" != "--dryrun" ]]; }; then
+  echo "Usage: bash run-with-gpu.sh MODEL [--dryrun]" >&2
   exit 2
 fi
+model="$1"
+runner_args=("$@")
 
-mkdir -p "$project_dir/outputs"
-
-for arg in "${runner_args[@]}"; do
-  if [[ "$arg" == "--dry-run" ]]; then
-    bash "$project_dir/run-docker.sh" "${runner_args[@]}" --url http://localhost:11434
-    exit
-  fi
-done
-bash "$project_dir/run-docker.sh" "${runner_args[@]}" --url http://localhost:11434 --dry-run >/dev/null
+if [[ "${2:-}" == "--dryrun" ]]; then
+  bash "$project_dir/run-docker.sh" "${runner_args[@]}"
+  exit
+fi
+bash "$project_dir/run-docker.sh" "$model" --dryrun >/dev/null
 
 # Ollama's recommended NVIDIA container check. Fail before starting the job if
 # Docker cannot pass the GPU through to a container.
@@ -66,9 +47,6 @@ fi
 docker exec "$ollama_container" ollama pull "$model"
 docker run --rm --init \
   --network "container:$ollama_container" \
-  trajectory-slicing-llm-local "${runner_args[@]}" --url http://localhost:11434 --check-gpu
-docker run --rm --init \
-  --network "container:$ollama_container" \
   --user "$(id -u):$(id -g)" \
   --mount "type=bind,source=$project_dir/outputs,target=/app/outputs" \
-  trajectory-slicing-llm-local "${runner_args[@]}" --url http://localhost:11434
+  trajectory-slicing-llm-local "${runner_args[@]}"

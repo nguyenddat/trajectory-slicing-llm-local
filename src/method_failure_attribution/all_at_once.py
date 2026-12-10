@@ -2,7 +2,7 @@ import json
 
 from core.chat_models import get_chat_model
 from data.final_schema import Trajectory
-from method_slicing.base import SlicingMethod
+from method_slicing.base import SlicingMethod, slices_from_ranges
 
 from .base import FailureAttributionMethod, FailureAttributionOutput
 from .utils.chat import get_chat_completion
@@ -18,7 +18,12 @@ class AllAtOnceMethod(FailureAttributionMethod):
         self.model = get_chat_model(model_name)
         self.last_slices = []
 
-    def predict(self, trajectory: Trajectory) -> FailureAttributionOutput:
+    def predict(
+        self,
+        trajectory: Trajectory,
+        precomputed_slice_ranges: list[list[int]] | None = None,
+    ) -> FailureAttributionOutput:
+        self.last_slices = []
         total_cost = {
             "latency": 0.0,
             "input_tokens": 0,
@@ -29,14 +34,19 @@ class AllAtOnceMethod(FailureAttributionMethod):
             self.last_slices = []
             return FailureAttributionOutput(pred_step_index=-1, **total_cost)
 
-        segments = (
-            self.slicing_method.slice(trajectory.behaviors)
-            if self.slicing_method is not None
-            else [trajectory.behaviors]
+        segments = slices_from_ranges(
+            trajectory.behaviors, precomputed_slice_ranges,
+            allow_overlap=bool(getattr(self.slicing_method, "extra_context", 0)),
         )
-        slicing_cost = getattr(self.slicing_method, "last_cost", {})
-        for key in total_cost:
-            total_cost[key] += slicing_cost.get(key, 0)
+        if segments is None:
+            segments = (
+                self.slicing_method.slice(trajectory.behaviors)
+                if self.slicing_method is not None
+                else [trajectory.behaviors]
+            )
+            slicing_cost = getattr(self.slicing_method, "last_cost", {})
+            for key in total_cost:
+                total_cost[key] += slicing_cost.get(key, 0)
         self.last_slices = segments
         if not segments or any(not segment for segment in segments):
             raise ValueError("Slicing method returned an empty segment")

@@ -2,6 +2,7 @@
 """Run the existing attribution/slicing experiment against a local Ollama host."""
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -14,65 +15,108 @@ SRC_DIR = Path(__file__).resolve().parent
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-import run as base_run
 from core.chat_models import configure_ollama
 from data.final_schema import Trajectory
 from method_failure_attribution.all_at_once import AllAtOnceMethod
+from method_failure_attribution.base import FailureAttributionOutput
 from method_failure_attribution.step_by_step import (
     FutureOnlyFixedStepSlicing,
     PastOnlyFixedStepSlicing,
     StepByStepMethod,
 )
+from method_slicing.fixed_step import FixedStepSlicing
+from method_slicing.base import slices_from_ranges
+from method_slicing.fixed_token import FixedTokenSlicing
+from method_slicing.c99 import C99Slice
+from method_slicing.llm_based import LlmBasedSlicing
+from method_slicing.text_tiling import TextTilingSlice
 from method_slicing.tokenization.bow import BOW
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+OLLAMA_URL = "http://localhost:11434"
+MISSING_LABELS_PATH = (
+    Path(__file__).resolve().parents[1] / "results" / "missing_failure_labels.jsonl"
+)
+INPUT_PATHS = (
+    PROJECT_ROOT / "data/gold/agentrx/magentic_one.jsonl",
+    PROJECT_ROOT / "data/gold/agentrx/tau_retail.jsonl",
+    PROJECT_ROOT / "data/gold/trace_elephant/trajectories.jsonl",
+    PROJECT_ROOT / "data/gold/who_when/algorithm_generated.jsonl",
+    PROJECT_ROOT / "data/gold/who_when/hand_crafted.jsonl",
+)
+STEP_BY_STEP_SLICING_CONFIGS = [
+    ("no_slicing", None, {}),
+] + [
+    (
+        f"fixed_step_{direction}_{steps}",
+        slicing_class,
+        {"max_steps_per_slice": steps},
+    )
+    for direction, slicing_class in (
+        ("centered", FixedStepSlicing),
+        ("past", PastOnlyFixedStepSlicing),
+        ("future", FutureOnlyFixedStepSlicing),
+    )
+    for steps in (5, 7, 9, 11, 13)
+]
 DEFAULT_CONTEXT_LENGTHS = {
     "qwen3:32b": 32768,
     "deepseek-r1:32b": 131072,
     "glm-4.7-flash:q8_0": 202752,
 }
+ALL_AT_ONCE_SLICING_CONFIGS = [
+    ("no_slicing", None, {}),
+] + [
+    (f"fixed_step_{steps}" + (f"_overlap{overlap}" if overlap else ""), FixedStepSlicing,
+     {"max_steps_per_slice": steps, **({"overlapping": overlap} if overlap else {})})
+    for steps in (5, 7, 9, 11, 13)
+    for overlap in (0, steps // 2)
+] + [
+    (f"fixed_token_{tokens}" + (f"_overlap{overlap}" if overlap else ""), FixedTokenSlicing,
+     {"max_tokens_per_slice": tokens, **({"overlapping": overlap} if overlap else {})})
+    for tokens in (8000, 15000)
+    for overlap in (0, tokens // 2)
+] + [
+    ("llm_based", LlmBasedSlicing, {}),
+] + [
+    ("c99_bow_rank5_min3" + ("_extra_context1" if extra else ""), C99Slice,
+     {"tokenizer": "bow", "rank_window": 5, "min_slice_steps": 3,
+      **({"extra_context": 1} if extra else {})})
+    for extra in (False, True)
+] + [
+    ("text_tiling_bow_window2_min3" + ("_extra_context1" if extra else ""), TextTilingSlice,
+     {"tokenizer": "bow", "window_step": 2, "smoothing_width": 3,
+      "smoothing_rounds": 1, "min_slice_steps": 3,
+      **({"extra_context": 1} if extra else {})})
+    for extra in (False, True)
+]
+ALL_AT_ONCE_BACKLOG = {
+    "qwen3:32b": {"llm_based"},
+    "deepseek-r1:32b": {name for name, _, _ in ALL_AT_ONCE_SLICING_CONFIGS},
+    "glm-4.7-flash:q8_0": {
+        "no_slicing", "fixed_step_9", "fixed_step_5_overlap2", "fixed_step_9_overlap4",
+        "llm_based", "c99_bow_rank5_min3", "c99_bow_rank5_min3_extra_context1",
+        "text_tiling_bow_window2_min3", "text_tiling_bow_window2_min3_extra_context1",
+    },
+}
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, help="Exact Ollama model tag")
-    parser.add_argument("--url", required=True, help="Ollama base URL, e.g. http://localhost:11434")
-    parser.add_argument("--context-length", type=int, help="Override Ollama num_ctx")
-    parser.add_argument("--dry-run", action="store_true", help="Show resume counts without Ollama or file writes")
-    parser.add_argument("--allow-fresh", action="store_true", help="Permit a new output directory without checkpoints")
-    parser.add_argument("--check-gpu", action="store_true", help="Load one token and verify Ollama uses GPU memory")
-    args = parser.parse_args()
-    if args.context_length is not None and args.context_length <= 0:
-        parser.error("--context-length must be positive")
-    return args
+    parser.add_argument("model", help="Exact Ollama model tag")
+    parser.add_argument("--dryrun", action="store_true", help="Show resume counts without Ollama or file writes")
+    return parser.parse_args()
 
 
 def run_configs(model_name: str):
-    # Transformer slicing calls OpenRouter embeddings. Keep its definitions in
-    # run.py for compatibility, but do not schedule those settings locally.
-    slicing_configs = [
-        (name, cls, {"model_name": model_name} if name == "llm_based" else params)
-        for name, cls, params in base_run.SLICING_CONFIGS
-        if not name.startswith(("c99_transformer_", "text_tiling_transformer_"))
-    ]
-    step_configs = [
-        (name, cls, {"model_name": model_name} if name == "llm_based" else params)
-        for name, cls, params in base_run.STEP_BY_STEP_SLICING_CONFIGS
-        if not name.startswith(("c99_transformer_", "text_tiling_transformer_"))
-    ] + [
-        (f"fixed_step_{direction}_{steps}", cls, {"max_steps_per_slice": steps})
-        for direction, cls in (
-            ("past", PastOnlyFixedStepSlicing),
-            ("future", FutureOnlyFixedStepSlicing),
-        )
-        for steps in (5, 7, 9, 11, 13)
-    ]
     return [
-        (name, cls, params, "all_at_once", AllAtOnceMethod)
-        for name, cls, params in slicing_configs
+        (name, cls, {"model_name": model_name} if name == "llm_based" else params,
+         "all_at_once", AllAtOnceMethod)
+        for name, cls, params in ALL_AT_ONCE_SLICING_CONFIGS
+        if name in ALL_AT_ONCE_BACKLOG.get(model_name, set())
     ] + [
         (name, cls, params, "step_by_step", StepByStepMethod)
-        for name, cls, params in step_configs
+        for name, cls, params in STEP_BY_STEP_SLICING_CONFIGS
     ]
 
 
@@ -99,7 +143,7 @@ def wait_for_model(model_name: str, url: str) -> None:
 
 def load_samples() -> list[tuple[str, int, Trajectory, str]]:
     samples = []
-    for input_path in base_run.INPUT_PATHS:
+    for input_path in INPUT_PATHS:
         source_name = input_path.relative_to(PROJECT_ROOT).as_posix()
         with input_path.open(encoding="utf-8") as source:
             for index, line in enumerate(line for line in source if line.strip()):
@@ -133,11 +177,38 @@ def should_run(sample: dict | None, context_length: int) -> bool:
     return not (sample.get("status") == "complete" and isinstance(sample.get("prediction"), dict))
 
 
+def trajectory_fingerprint(trajectory: Trajectory) -> str:
+    return hashlib.sha256(trajectory.model_dump_json().encode("utf-8")).hexdigest()
+
+
+def load_slice_cache(slicing_name: str, params: dict) -> dict:
+    path = PROJECT_ROOT / "data" / "slice_cache" / f"{slicing_name}.json"
+    try:
+        cache = read_json(path, {})
+    except (ValueError, OSError):
+        return {}
+    config = cache.get("config", {})
+    if not isinstance(config, dict) or config.get("slicing") != slicing_name or config.get("slicing_parameters") != params:
+        return {}
+    return cache.get("samples", {}) if isinstance(cache.get("samples"), dict) else {}
+
+
+def cached_slice_ranges(cache: dict, sample_key: str, trajectory: Trajectory, allow_overlap: bool) -> list[list[int]] | None:
+    sample = cache.get(sample_key.replace("\\", "/"))
+    if not isinstance(sample, dict) or sample.get("trajectory_sha256") != trajectory_fingerprint(trajectory):
+        return None
+    ranges = sample.get("slice_ranges")
+    if slices_from_ranges(trajectory.behaviors, ranges, allow_overlap=allow_overlap) is None:
+        return None
+    return ranges
+
+
 def is_token_limit_error(error: dict) -> bool:
     message = str(error.get("message", "")).lower()
-    return base_run._is_token_limit_error(error) or any(
+    return error.get("type") == "OpenAIContextOverflowError" or any(
         marker in message
         for marker in (
+            "context_length_exceeded", "maximum context length", "token limit exceeded",
             "token count", "too many tokens", "input token limit", "request too large",
             "exceeds the available context size", "prompt is longer than the context length",
         )
@@ -186,39 +257,126 @@ def check_gpu(model_name: str, url: str, context_length: int) -> None:
     print(f"Ollama GPU check: {model_name}, {vram:,} of {loaded['size']:,} bytes in GPU memory")
 
 
+def eval(trajectory: Trajectory, prediction: FailureAttributionOutput, index: int):
+    missing_labels = []
+    if trajectory.mistake_step is None or str(trajectory.mistake_step).strip().lower() in {"", "none"}:
+        missing_labels.append("mistake_step")
+
+    if not trajectory.mistake_agent:
+        missing_labels.append("mistake_agent")
+
+    if missing_labels:
+        MISSING_LABELS_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with MISSING_LABELS_PATH.open("a", encoding="utf-8") as output:
+            output.write(
+                json.dumps(
+                    {
+                        "index": index,
+                        "dataset": trajectory.dataset,
+                        "reason": f"Cannot evaluate: missing {', '.join(missing_labels)}",
+                    },
+                    ensure_ascii=False,
+                )
+                + "\n"
+            )
+        return {"step_accuracy": 1, "agent_accuracy": 1}
+
+    step_match = re.fullmatch(r"(?:step\s+)?(\d+)", str(trajectory.mistake_step).strip(), re.IGNORECASE)
+    if step_match is None:
+        raise ValueError(f"Invalid ground-truth step: {trajectory.mistake_step!r}")
+
+    ground_truth_step = int(step_match.group(1))
+    if prediction.pred_step_index == -1:
+        return {"step_accuracy": 0, "agent_accuracy": 0}
+    if not 1 <= prediction.pred_step_index <= len(trajectory.behaviors):
+        raise ValueError(f"Invalid predicted index: {prediction.pred_step_index}")
+
+    behavior = trajectory.behaviors[prediction.pred_step_index - 1]
+    pred_agent_name = behavior.agent_name or behavior.role
+
+    def normalize_agent(name: str | None) -> str:
+        if name is None:
+            return ""
+        name = re.sub(r"\s*\([^)]*\)\s*$", "", name.strip())
+        return " ".join(name.casefold().split())
+
+    normalized_pred_agent = normalize_agent(pred_agent_name)
+    return {
+        "step_accuracy": int(behavior.step_index == ground_truth_step),
+        "agent_accuracy": int(
+            bool(normalized_pred_agent)
+            and normalized_pred_agent == normalize_agent(trajectory.mistake_agent)
+        ),
+    }
+
+def _step_by_step_context_type(slicing_class) -> str:
+    if slicing_class is None:
+        return "past"
+    if issubclass(slicing_class, FixedStepSlicing):
+        return getattr(slicing_class, "context_direction", "centered")
+    return "semantic"
+
+def _slice_ranges(method, trajectory: Trajectory) -> list[list[int]]:
+    """Convert actual slices to zero-based, half-open ranges."""
+    slices = getattr(method, "last_slices", None)
+    if slices is None:
+        return []
+    positions = {
+        id(behavior): position
+        for position, behavior in enumerate(trajectory.behaviors)
+    }
+    ranges = []
+    for current_slice in slices:
+        if not current_slice:
+            continue
+        indices = [positions[id(behavior)] for behavior in current_slice]
+        ranges.append([min(indices), max(indices) + 1])
+    return ranges
+
+def _write_json_atomic(path: Path, value: dict) -> None:
+    """Persist one JSON checkpoint without leaving a half-written result file."""
+    temporary_path = path.with_name(f".{path.name}.tmp")
+    temporary_path.write_text(
+        json.dumps(value, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    temporary_path.replace(path)
+
+
 def main() -> None:
     args = parse_args()
     model_name = args.model
-    context_length = args.context_length or DEFAULT_CONTEXT_LENGTHS.get(model_name, 32768)
+    context_length = DEFAULT_CONTEXT_LENGTHS.get(model_name, 32768)
     model_dir = re.sub(r"[^A-Za-z0-9._-]+", "-", model_name).strip("-.")
     if not model_dir:
         raise ValueError("Model tag cannot be converted to an output directory")
-    if args.check_gpu:
-        check_gpu(model_name, args.url, context_length)
-        return
     results_dir = (
         PROJECT_ROOT / "outputs" / "experiments" / "e001_latency_accuracy_tradeoff"
         / model_dir / "predictions"
     )
     index_path = results_dir / "index.json"
 
-    if not index_path.is_file() and not args.allow_fresh:
-        raise FileNotFoundError(
-            f"Missing checkpoint {index_path}; mount the existing outputs directory "
-            "or pass --allow-fresh to start a new experiment"
-        )
+    if not index_path.is_file() and any(results_dir.glob("*.json")):
+        raise FileNotFoundError(f"Missing checkpoint index {index_path}; existing result files need their index")
+    print("Reading datasets and checkpoints...", flush=True)
     samples = load_samples()
     manifest = read_json(index_path, {"version": 1, "configs": {}})
     if not isinstance(manifest.get("configs"), dict):
         raise ValueError(f"Invalid config manifest: {index_path}")
-    if any(entry.get("model") != model_name for entry in manifest["configs"].values()):
+    configs = run_configs(model_name)
+    active_entries = [
+        manifest["configs"][config_id]
+        for name, _, _, attribution, _ in configs
+        if (config_id := f"{name}__{attribution}") in manifest["configs"]
+    ]
+    if any(entry.get("model") != model_name for entry in active_entries):
         raise ValueError(f"Output directory {results_dir} contains results for another model")
-    for entry in manifest["configs"].values():
+    for entry in active_entries:
         if not (results_dir / entry["file"]).is_file():
             raise FileNotFoundError(
                 f"Missing result file {results_dir / entry['file']}; checkpoint is incomplete"
             )
-    if not args.dry_run:
+    if not args.dryrun:
         results_dir.mkdir(parents=True, exist_ok=True)
         if sys.platform != "win32":
             import fcntl
@@ -228,12 +386,12 @@ def main() -> None:
                 fcntl.flock(lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError as error:
                 raise RuntimeError(f"Another runner is writing to {results_dir}") from error
-        wait_for_model(model_name, args.url)
-        configure_ollama(args.url, context_length)
+        check_gpu(model_name, OLLAMA_URL, context_length)
+        configure_ollama(OLLAMA_URL, context_length)
     failed_samples = 0
     total_pending = 0
 
-    for slicing_name, slicing_class, params, attribution_name, method_class in run_configs(model_name):
+    for slicing_name, slicing_class, params, attribution_name, method_class in configs:
         config_id = f"{slicing_name}__{attribution_name}"
         config_entry = manifest["configs"].setdefault(
             config_id,
@@ -246,19 +404,13 @@ def main() -> None:
             },
         )
         if attribution_name == "step_by_step":
-            config_entry["context_direction"] = base_run._step_by_step_context_type(slicing_class)
+            config_entry["context_direction"] = _step_by_step_context_type(slicing_class)
         result_path = results_dir / config_entry["file"]
         result = read_json(result_path, {"config": config_entry, "samples": {}})
         if not isinstance(result.get("config"), dict) or not isinstance(result.get("samples"), dict):
             raise ValueError(f"Invalid result checkpoint: {result_path}")
         if result["config"].get("model") != model_name:
             raise ValueError(f"Result file {result_path} belongs to another model")
-
-        slice_range_cache = {}
-        if attribution_name == "step_by_step" and slicing_name in base_run.REUSABLE_SLICE_CONFIGS:
-            source_entry = manifest["configs"].get(f"{slicing_name}__all_at_once")
-            if source_entry and source_entry.get("slicing_parameters") == params:
-                slice_range_cache = base_run._load_slice_range_cache(results_dir / source_entry["file"])
 
         pending = []
         for source_name, index, trajectory, sample_key in samples:
@@ -267,8 +419,15 @@ def main() -> None:
             if should_run(result["samples"].get(sample_key), context_length):
                 pending.append((source_name, index, trajectory, sample_key))
         total_pending += len(pending)
-        if args.dry_run:
-            print(f"{config_id}: {len(samples) - len(pending)} already done, {len(pending)} pending")
+        cached_ranges = {}
+        if attribution_name == "all_at_once" and slicing_class in (C99Slice, TextTilingSlice):
+            slice_cache = load_slice_cache(slicing_name, params)
+            for _, _, trajectory, sample_key in pending:
+                ranges = cached_slice_ranges(slice_cache, sample_key, trajectory, bool(params.get("extra_context")))
+                if ranges is not None:
+                    cached_ranges[sample_key] = ranges
+        if args.dryrun:
+            print(f"{config_id}: {len(samples) - len(pending)} already done, {len(pending)} pending, {len(cached_ranges)} slices cached", flush=True)
             continue
         if not pending:
             failed_samples += sum(sample.get("status") == "failed" for sample in result["samples"].values())
@@ -276,8 +435,9 @@ def main() -> None:
             continue
 
         config_entry["context_length"] = context_length
-        base_run._write_json_atomic(index_path, manifest)
         result["config"]["context_length"] = context_length
+        _write_json_atomic(result_path, result)
+        _write_json_atomic(index_path, manifest)
 
         slicing_params = params.copy()
         if slicing_params.get("tokenizer") == "bow":
@@ -293,10 +453,13 @@ def main() -> None:
             started_at = time.monotonic()
             sample = {"source": source_name, "index": index, "context_length": context_length}
             try:
-                cached_ranges = base_run._cached_slice_ranges_for_sample(slice_range_cache, sample_key)
-                prediction = base_run._predict_with_slice_cache(method, trajectory, attribution_name, cached_ranges)
+                if attribution_name == "all_at_once":
+                    sample["slice_cache_used"] = sample_key in cached_ranges
+                    prediction = method.predict(trajectory, precomputed_slice_ranges=cached_ranges.get(sample_key))
+                else:
+                    prediction = method.predict(trajectory)
                 sample["prediction"] = prediction.model_dump()
-                sample["metrics"] = base_run.eval(trajectory, prediction, index)
+                sample["metrics"] = eval(trajectory, prediction, index)
                 sample["status"] = "complete"
             except Exception as error:  # Isolate and save each sample failure.
                 if is_service_error(error):
@@ -307,13 +470,13 @@ def main() -> None:
                 sample["metrics"] = {"step_accuracy": 0, "agent_accuracy": 0} if sample["status"] == "token_limit_exceeded" else None
                 sample["error"] = error_info
             try:
-                sample["slice_ranges"] = base_run._slice_ranges(method, trajectory)
+                sample["slice_ranges"] = _slice_ranges(method, trajectory)
             except Exception as error:
                 sample["slice_ranges"] = []
                 sample["slice_ranges_error"] = {"type": type(error).__name__, "message": str(error)}
             result["samples"][sample_key] = sample
-            base_run._write_json_atomic(result_path, result)
-            base_run._write_json_atomic(index_path, manifest)
+            _write_json_atomic(result_path, result)
+            _write_json_atomic(index_path, manifest)
             elapsed = time.monotonic() - started_at
             print(
                 f"{config_id}: {position}/{len(samples)} {sample['status']} "
@@ -323,7 +486,7 @@ def main() -> None:
         failed_samples += sum(sample.get("status") == "failed" for sample in result["samples"].values())
         print(f"Saved {len(pending)} samples to {result_path}")
 
-    if args.dry_run:
+    if args.dryrun:
         print(f"Total: {total_pending} pending model/config/sample runs")
         return
     if failed_samples:

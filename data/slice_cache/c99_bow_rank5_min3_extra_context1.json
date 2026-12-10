@@ -1,0 +1,5375 @@
+{
+  "config": {
+    "slicing": "c99_bow_rank5_min3_extra_context1",
+    "slicing_parameters": {
+      "tokenizer": "bow",
+      "rank_window": 5,
+      "min_slice_steps": 3,
+      "extra_context": 1
+    },
+    "source_model": "openai/gpt-4o-mini-2024-07-18",
+    "source_file": "trajectory-slicing-code/src/results/c99_bow_rank5_min3_extra_context1__all_at_once.json"
+  },
+  "samples": {
+    "data/gold/agentrx/magentic_one.jsonl:0": {
+      "trajectory_sha256": "d599a3b22def58a63fc37bab7034c7f4b4ba1415eb575feb872c31ed0e40c0cd",
+      "slice_ranges": [
+        [
+          0,
+          29
+        ],
+        [
+          27,
+          123
+        ],
+        [
+          121,
+          129
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:2": {
+      "trajectory_sha256": "ca04ef0fbbd32577e8cad712da7dce3460c99860872e6ca1c19f78171667989f",
+      "slice_ranges": [
+        [
+          0,
+          14
+        ],
+        [
+          12,
+          78
+        ],
+        [
+          76,
+          93
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:3": {
+      "trajectory_sha256": "b0f011c6478ee88488f87d7440fa1e0aaee92119857a7fd7ab1c6c7a7cdb23e0",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          32
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:4": {
+      "trajectory_sha256": "2060a9737f6eb36b89f8b0de0e9c28779c2974d594c3d9e9a7134fde312da849",
+      "slice_ranges": [
+        [
+          0,
+          28
+        ],
+        [
+          26,
+          33
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:5": {
+      "trajectory_sha256": "51c9f331fad323f289c51cf6618c58b6cafc9a3d17461ddc7d17e99a8f70ea61",
+      "slice_ranges": [
+        [
+          0,
+          16
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:6": {
+      "trajectory_sha256": "043610a246420a5ba9b9e174a4f121334e920f02469c347e995a6e9c253d7454",
+      "slice_ranges": [
+        [
+          0,
+          18
+        ],
+        [
+          16,
+          128
+        ],
+        [
+          126,
+          130
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:7": {
+      "trajectory_sha256": "420c5e987563825b81fd2741e60be1e8dd3e9235153371768e0e3b8585f5f73c",
+      "slice_ranges": [
+        [
+          0,
+          33
+        ],
+        [
+          31,
+          115
+        ],
+        [
+          113,
+          123
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:9": {
+      "trajectory_sha256": "a0b5f428b90b81a94ca28696454793b120e40adf8f5ef9c5689ba086ed74477b",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:10": {
+      "trajectory_sha256": "7facab93caf1d49508f33e23163fda8b2b6ff667b16d122785bedb881c4739ac",
+      "slice_ranges": [
+        [
+          0,
+          18
+        ],
+        [
+          16,
+          117
+        ],
+        [
+          115,
+          121
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:11": {
+      "trajectory_sha256": "9af75b322e5aae81bdb60449c8ce09d55b422d34403663a5d3e85f8ff125eeee",
+      "slice_ranges": [
+        [
+          0,
+          16
+        ],
+        [
+          14,
+          20
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:12": {
+      "trajectory_sha256": "3f02b9d043ada1fceef09a14ca0072734929a1b5faf8394ab1af0919135330e7",
+      "slice_ranges": [
+        [
+          0,
+          12
+        ],
+        [
+          10,
+          17
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:13": {
+      "trajectory_sha256": "ed3d843b42646f6595f98327044f2216e38e156e5911818b53fe2efb36174851",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:14": {
+      "trajectory_sha256": "5cc337cf160db92bd7b79004778180cec8215c8f15f684a17ff1c124d5afd394",
+      "slice_ranges": [
+        [
+          0,
+          16
+        ],
+        [
+          14,
+          20
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:16": {
+      "trajectory_sha256": "f6c55724fc421455de37b6837ef57021938896ce2f18b245913bdf17eda3aca0",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ],
+        [
+          9,
+          21
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:17": {
+      "trajectory_sha256": "9f226f9aac59f242f2fa5e96a2ec75c5c40af5e13ce5baa89b58adea7ac4e9ef",
+      "slice_ranges": [
+        [
+          0,
+          27
+        ],
+        [
+          25,
+          32
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:18": {
+      "trajectory_sha256": "1aaf48e86ab36ebcd9ed2a87a2dabac9f5ad3d20a1afd03769392a55acd37706",
+      "slice_ranges": [
+        [
+          0,
+          29
+        ],
+        [
+          27,
+          81
+        ],
+        [
+          79,
+          86
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:19": {
+      "trajectory_sha256": "1af68327a53bf2243c7d5099b66958aa3806bec5924b1a84cbe4a9727e5f0e7b",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:20": {
+      "trajectory_sha256": "8d41ae8d72409c919941b7008a274d88aacf55a0d869e64d8e15019ca120fc78",
+      "slice_ranges": [
+        [
+          0,
+          23
+        ],
+        [
+          21,
+          31
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:21": {
+      "trajectory_sha256": "c47b97e946b0154425aeb165517b3780d0ea8a7a9f31c0edc4a8c37c4cf893ce",
+      "slice_ranges": [
+        [
+          0,
+          47
+        ],
+        [
+          45,
+          51
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:22": {
+      "trajectory_sha256": "c80c603c9891115461e83e2af0c64de07269c24a20e938193d96cc83e7a16852",
+      "slice_ranges": [
+        [
+          0,
+          59
+        ],
+        [
+          57,
+          67
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:23": {
+      "trajectory_sha256": "99ea236a9d9d9a87284d02a56fcbc1ffa2b50fc2c25b1e0dd0fea929f062bcff",
+      "slice_ranges": [
+        [
+          0,
+          114
+        ],
+        [
+          112,
+          130
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:24": {
+      "trajectory_sha256": "f6d03049636edba1a334494da93d7af1c460f10bcd30adfd9bd9c853da1234c5",
+      "slice_ranges": [
+        [
+          0,
+          12
+        ],
+        [
+          10,
+          17
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:25": {
+      "trajectory_sha256": "4d48c1862c1bfdd8f984acb6217a33b439b8782551cc5e0d91941bab67564029",
+      "slice_ranges": [
+        [
+          0,
+          24
+        ],
+        [
+          22,
+          29
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:27": {
+      "trajectory_sha256": "aa35cee947a251b3ec685338c218d527bcf739b77f60c675fcb797f99b880f3b",
+      "slice_ranges": [
+        [
+          0,
+          24
+        ],
+        [
+          22,
+          28
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:28": {
+      "trajectory_sha256": "8d80d86584d927d1f53ef76fc1a876fd72fb06e287a57a705003f08c320e0b99",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:29": {
+      "trajectory_sha256": "351dea0cd2b7603c7e792deec33163f26d48eb9e3fdce0f71ce896fb0831e1a1",
+      "slice_ranges": [
+        [
+          0,
+          13
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:30": {
+      "trajectory_sha256": "d9a4362e15b11458f9e8183e09d98a55199041c93c8cd6c2d17c291011b6b67d",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ],
+        [
+          8,
+          113
+        ],
+        [
+          111,
+          124
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:33": {
+      "trajectory_sha256": "1b1ac015b40f57f2dd38682ea08e4572c50c8247c4d1eed491f12ad63228b82b",
+      "slice_ranges": [
+        [
+          0,
+          19
+        ],
+        [
+          17,
+          106
+        ],
+        [
+          104,
+          113
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:34": {
+      "trajectory_sha256": "40493aebc286ce2c9ddb39b52d9885b117a3f060577be869038d07d4dbd91446",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          25
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:35": {
+      "trajectory_sha256": "dcf34122d4657759dc2ec2d5ef93e4822e835245f576543685cf48637ecf6f5e",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ],
+        [
+          8,
+          40
+        ],
+        [
+          38,
+          44
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:36": {
+      "trajectory_sha256": "e867b8537d3863eb37246d854475c71319fe19020dc1a3df28c69ce5cfc41e6c",
+      "slice_ranges": [
+        [
+          0,
+          52
+        ],
+        [
+          50,
+          59
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:38": {
+      "trajectory_sha256": "f008400dd585d0ca452159df8c073aee8dd7627aae5a7b88f520ab74653afe19",
+      "slice_ranges": [
+        [
+          0,
+          12
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:39": {
+      "trajectory_sha256": "24877d6386e513c70a299c6e63a3f9884b22179e5bd912f935466c3fc3a0bfc9",
+      "slice_ranges": [
+        [
+          0,
+          51
+        ],
+        [
+          49,
+          53
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:41": {
+      "trajectory_sha256": "e0fb4cf7b933dcf22b03633763bc80541f723f6e44a58a50adab643395b2c03e",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ],
+        [
+          8,
+          77
+        ],
+        [
+          75,
+          83
+        ],
+        [
+          81,
+          116
+        ],
+        [
+          114,
+          129
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:43": {
+      "trajectory_sha256": "a82e0958569cfbc48d1990f47d4943a53f63f58266ad2cfad44be52014b4fe1c",
+      "slice_ranges": [
+        [
+          0,
+          20
+        ],
+        [
+          18,
+          25
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:44": {
+      "trajectory_sha256": "275c8f525c8af198ec086bc8e251ffac2ccc9fcb96a784f4f56a27ee72671d7c",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          21
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:45": {
+      "trajectory_sha256": "8c6c22505ccfd0d0902054929367f9f4dcd6ed8b02c553b57211deebc6d0c063",
+      "slice_ranges": [
+        [
+          0,
+          52
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:46": {
+      "trajectory_sha256": "5f067ff38da2b777b26bbb2331c490bbfd729ef23cf467b92631c6bec4cc9260",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          21
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:47": {
+      "trajectory_sha256": "e33f3c988dd0272c8c3091722e1384c4b5671c02834690611c8c906dc31ae636",
+      "slice_ranges": [
+        [
+          0,
+          19
+        ],
+        [
+          17,
+          24
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:48": {
+      "trajectory_sha256": "d44c406adb58a4c3196c901749466ff1af84b1d803497978a6be1e94e7249a18",
+      "slice_ranges": [
+        [
+          0,
+          87
+        ],
+        [
+          85,
+          91
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:50": {
+      "trajectory_sha256": "8b51d286ac76465e4efbc2bd10f2402188708d972c55fe5bec1f8f5539802623",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          32
+        ],
+        [
+          30,
+          37
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:53": {
+      "trajectory_sha256": "25cdacf4ff4fdea2d6945aebc53fa0aa9ba4553279b6deecbf3f656b0c81d7f8",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:54": {
+      "trajectory_sha256": "4e7fe44363e2a651e8cf1a3cfda482dc38ab0513cc21ea80faf927c8063698a2",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          78
+        ],
+        [
+          76,
+          83
+        ]
+      ]
+    },
+    "data/gold/agentrx/magentic_one.jsonl:57": {
+      "trajectory_sha256": "da2888cde164b935cf80a03f258c96ed46ca11553652c1559d12014ab1f4600f",
+      "slice_ranges": [
+        [
+          0,
+          12
+        ],
+        [
+          10,
+          17
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:0": {
+      "trajectory_sha256": "1141aca6529fbaa1c2482ffdf88c3874b62e02185a05c6196eea1c26bf012ad0",
+      "slice_ranges": [
+        [
+          0,
+          32
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:1": {
+      "trajectory_sha256": "8a4693c00520949a72827503a1b853613b5e59859782a5279d43992a272b74d7",
+      "slice_ranges": [
+        [
+          0,
+          34
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:2": {
+      "trajectory_sha256": "9a36e2669cbe7801e7f5bce264692926862187c23daf97d337a7b96427099459",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          38
+        ],
+        [
+          36,
+          48
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:3": {
+      "trajectory_sha256": "2eb4c92b028475f069e92253944b7ad243975b5df540d848bb97c8bf3a0ab615",
+      "slice_ranges": [
+        [
+          0,
+          26
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:4": {
+      "trajectory_sha256": "3cdf9a4ca0e8009156bb78604e53104289c74116236ed83b65818fa2ff8429c2",
+      "slice_ranges": [
+        [
+          0,
+          62
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:5": {
+      "trajectory_sha256": "950cb6cb65bf1da13eb3dfab35dfb6dc18ca845380dacfad506b6cd2271ba8a0",
+      "slice_ranges": [
+        [
+          0,
+          48
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:6": {
+      "trajectory_sha256": "a9c3bbd86c43eca665ce38b819e9bfa5f689e7cb49d2e5bd5b5ead43779b4201",
+      "slice_ranges": [
+        [
+          0,
+          42
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:7": {
+      "trajectory_sha256": "c97a34901a095574da6708646578ed6edd644c8b787ceb37d26d95ba16d5c88b",
+      "slice_ranges": [
+        [
+          0,
+          42
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:8": {
+      "trajectory_sha256": "f082a830b01f496e4b22c9056df9e9f13782e5f2c341d2bcac08ed91ca09fee2",
+      "slice_ranges": [
+        [
+          0,
+          42
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:9": {
+      "trajectory_sha256": "b8b29ca2d7ff99f515bb2ca6beaba72e36d00e3d663d25d23396988629c92755",
+      "slice_ranges": [
+        [
+          0,
+          30
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:10": {
+      "trajectory_sha256": "1f288393c6774e775779635ffb785a1ac5b7332755f4a0887d1aefcd2aa9bad8",
+      "slice_ranges": [
+        [
+          0,
+          46
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:11": {
+      "trajectory_sha256": "154021129c971ec60164980727d70a67d86072168889c921ea0efe42f1338384",
+      "slice_ranges": [
+        [
+          0,
+          26
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:12": {
+      "trajectory_sha256": "1513e1c48a66ec64d25854b3261f4e5a4f560f8e293ea464970ee3d33afa1533",
+      "slice_ranges": [
+        [
+          0,
+          24
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:13": {
+      "trajectory_sha256": "1e201e68ffcb169ff61fab5c8169e891b137d2579a28c172ed38035dc50414b9",
+      "slice_ranges": [
+        [
+          0,
+          20
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:14": {
+      "trajectory_sha256": "c8655717b41fdc185d2ce3d095f207ae85b80c10c0d5ce2975b2603aec9d8bb1",
+      "slice_ranges": [
+        [
+          0,
+          38
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:15": {
+      "trajectory_sha256": "dbb9aaf868653d7329f3609d5e5eabd7eb4365eb882436bc7c98496761b0cbc1",
+      "slice_ranges": [
+        [
+          0,
+          26
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:16": {
+      "trajectory_sha256": "6fa0805f683fb26c7581a4bbe5589ea19d123363212bc374c61eef66f357fa94",
+      "slice_ranges": [
+        [
+          0,
+          36
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:17": {
+      "trajectory_sha256": "0ea411c5c9bb7705fa230c0b100afe05f75a2ff1cf6de61171dbe94823c748b9",
+      "slice_ranges": [
+        [
+          0,
+          36
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:18": {
+      "trajectory_sha256": "ab5b7362a08695e2954738709397b6233816024d8a0df217f78a18767ecde9c9",
+      "slice_ranges": [
+        [
+          0,
+          28
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:19": {
+      "trajectory_sha256": "51be88a37a6554cc57fef7f67be2638935dc9e40f4bd98bcb90b1349ca91e933",
+      "slice_ranges": [
+        [
+          0,
+          30
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:20": {
+      "trajectory_sha256": "626a7a7b1aaeb7cd49b996c45a2820905b438dc9ff3286e574f0e0752c548bca",
+      "slice_ranges": [
+        [
+          0,
+          26
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:21": {
+      "trajectory_sha256": "a0532e9f4e76eb0decb4f11d88066143ae1e2f805a8b8377f3868fe4b9db65e9",
+      "slice_ranges": [
+        [
+          0,
+          26
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:22": {
+      "trajectory_sha256": "02c8a4b8c33ee177d3ced2c80671d0dcd3e5f2fb1470e6a9263078c78473a7c4",
+      "slice_ranges": [
+        [
+          0,
+          28
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:23": {
+      "trajectory_sha256": "5b729335dd78876a1d14fcdcf77a345aebaa5f0c61fc19f5355dfbbdbcd795d0",
+      "slice_ranges": [
+        [
+          0,
+          38
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:24": {
+      "trajectory_sha256": "277da35953de0076266c40866a1de1fe88bd8205ef0b8c75711a11de53c25cbe",
+      "slice_ranges": [
+        [
+          0,
+          40
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:25": {
+      "trajectory_sha256": "6b52c50ce6005b57cd95718e61ba5db6d59b42d9b72f857f2c59d45edb5816f7",
+      "slice_ranges": [
+        [
+          0,
+          38
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:26": {
+      "trajectory_sha256": "e4976a9dd103f5b3f45833dd678272d1e91bc39517e01617b32e3bc91fb45f32",
+      "slice_ranges": [
+        [
+          0,
+          46
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:27": {
+      "trajectory_sha256": "039ae43a35cefab2f19a5b3442b1f9734a7290abf4540d16fa26e8187a26650f",
+      "slice_ranges": [
+        [
+          0,
+          58
+        ]
+      ]
+    },
+    "data/gold/agentrx/tau_retail.jsonl:28": {
+      "trajectory_sha256": "8630b76c64300873ab14c8960d4150fb3cb9b10ea2124c1976ca256f214096ac",
+      "slice_ranges": [
+        [
+          0,
+          41
+        ],
+        [
+          39,
+          48
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:0": {
+      "trajectory_sha256": "918c9b195089ff165ef37fc5c372a9f6439fcce421d04ae4cd714cea1fc301da",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:1": {
+      "trajectory_sha256": "e3e977d59f9265aef396c51ae458efedf647452620ba9bd6fc2418d1d80df7ff",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:2": {
+      "trajectory_sha256": "936c04e8724528fa9154ba5447106170c8c2e06ce4e7ba2fb7cff18980516867",
+      "slice_ranges": [
+        [
+          0,
+          12
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:3": {
+      "trajectory_sha256": "eb5f6378d12746a278da2ec3883170d8d1f10dd26ca5c238d9b8556ec0127cde",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:4": {
+      "trajectory_sha256": "433613596b7c331a17cef89f0d5db41774a94617066c778221322641ad571aeb",
+      "slice_ranges": [
+        [
+          0,
+          12
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:5": {
+      "trajectory_sha256": "a4ec763a4703d6d4aa0325070b6a988d23ee4747c588c0b406ea0a21fec462e3",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:6": {
+      "trajectory_sha256": "8c3dd6a135d2ac49cf5facb70a49f1dd2488f8c51159c8bbb877a477191e6654",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          49
+        ],
+        [
+          47,
+          54
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:7": {
+      "trajectory_sha256": "87db85b1d4b5fef658b0c1bb20eb6282a1279db5cb996be8773e43c005d924b4",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:8": {
+      "trajectory_sha256": "ae43dd270418c3f8bc7c36acccd27ab85583a27f1ee6d4acd329c094fb741737",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          24
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:9": {
+      "trajectory_sha256": "cb0903bb1e9cef53a8fbf969d07d9e9ecf032fdb72cd52b64b8c01f904b289e8",
+      "slice_ranges": [
+        [
+          0,
+          12
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:10": {
+      "trajectory_sha256": "4aa8a900069754c12b8862b3bb82985110318b8895355ec102ab0e87276802cb",
+      "slice_ranges": [
+        [
+          0,
+          14
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:11": {
+      "trajectory_sha256": "6792aefd444d3a571b7197ea97edbd045a10ce4999410f57c9a841c7566ec9c0",
+      "slice_ranges": [
+        [
+          0,
+          12
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:12": {
+      "trajectory_sha256": "892d18a845e41aebdf50c1ffdb64f831c04749a3ba3f8340ad57423b148631d4",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          21
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:13": {
+      "trajectory_sha256": "370b6bad01a6826775ec5589ad725ca610705e19bc73254a32b664fff9bb21db",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:14": {
+      "trajectory_sha256": "04ef5279b4799222bd673d7c5a08c3b16c7468ed1393e1dabfa0cbbdc9796f88",
+      "slice_ranges": [
+        [
+          0,
+          12
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:15": {
+      "trajectory_sha256": "a960e0f7bda4ec43845d4a06a1c3315a37091c5300d91a0cba6e597f7d36cd43",
+      "slice_ranges": [
+        [
+          0,
+          19
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:16": {
+      "trajectory_sha256": "cdd035d456ec8f892539f845742d4e02ab5ad48ef659d07881a05ae82856bed2",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:17": {
+      "trajectory_sha256": "998bdd3c2d22485cc56498e50bdbf28560356474ac7e225746f838708eaef24c",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          38
+        ],
+        [
+          36,
+          43
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:18": {
+      "trajectory_sha256": "af2c4a0195e8a809d4c39117bf275f87464529fcd99265be99d1261530068b15",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          13
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:19": {
+      "trajectory_sha256": "9b51d7bc084735aba1b5ae3441664ab05099ccbae1d1643df2a08a36a796d9b2",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          19
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:20": {
+      "trajectory_sha256": "68ae90e7a7e644d90fa566cec17f1fec058b5fe267f64d1827e1a4da01b5b5d1",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ],
+        [
+          8,
+          54
+        ],
+        [
+          52,
+          57
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:21": {
+      "trajectory_sha256": "dc4d85c9604cde1e0e7d088114d5e51be2e2d115172cb1b2e6d43e76c2d7fb6b",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          20
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:22": {
+      "trajectory_sha256": "a2144836f95b6f2a1db2756ecddad3556640524c7ebe19d3d2bd8ed4bf665555",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          34
+        ],
+        [
+          32,
+          55
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:23": {
+      "trajectory_sha256": "f3f99f2ed2ab855ac7265ad5d4bb94144989d047ab624b266afac3d0b43ac344",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:24": {
+      "trajectory_sha256": "3bc1da3d64e9d54b05ee1a930090eb339bba7e4a27aecc0fbbd1e52e97c47b35",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:25": {
+      "trajectory_sha256": "cfb2eb23c8399cc06cfe877ad6b88f3787cde0fee910096886dc16eb5d0bd3ee",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:26": {
+      "trajectory_sha256": "37e1e5b95cd57e86b746999533d871c8f0d082712f940a109dce13908944374d",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          25
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:27": {
+      "trajectory_sha256": "3329c8ddb1e793d5baff69941476517c6b1521f0eb09efed25b977088a700248",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:28": {
+      "trajectory_sha256": "618f3dcbeb14028ac18955bb566eba15b56f87d1401ccf74eec44740dcd5b5f2",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          33
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:29": {
+      "trajectory_sha256": "df4a293df70c2a91cd373ee9c3adf5e8f527baa40d3ec813a1d968f442e7d7dc",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          27
+        ],
+        [
+          25,
+          32
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:30": {
+      "trajectory_sha256": "f01c1d4a930d4cd429ff854c8d194ce35c4ac61db74a1928a23aa0511d1a2f4d",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          19
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:31": {
+      "trajectory_sha256": "367d1b897f07ce0158b61145db87fa694565d55aa9050595412b28de60185660",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          33
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:32": {
+      "trajectory_sha256": "260cd00e366136c3e9c02ac0ed031798ee12a0744b99034b4fd7e57731b8a4f2",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:33": {
+      "trajectory_sha256": "b64140df55fb71687f00658cdae645d9475b2724d1e698d4335509595c0a9365",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          21
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:34": {
+      "trajectory_sha256": "47489a6337749e69874035142ea4f849bf40c6df072940c3a1ec506dadf5ba30",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          48
+        ],
+        [
+          46,
+          55
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:35": {
+      "trajectory_sha256": "02fa2dcf91b7653a3158c0287718a90f103467a0a5e38bf10134240ff166a986",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:36": {
+      "trajectory_sha256": "cdb529711a67e195003eca4bad2ec9d6af6db99793fe611ceb9259ac642fc186",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:37": {
+      "trajectory_sha256": "97d514e8e26e1cf5ad2ab8a47516dde1737d9553ce826e5ad60056a7256503e8",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:38": {
+      "trajectory_sha256": "9085728c64a84b85e3d8782e774d5139013c0b1826a086ee9c89ed6abd2415e6",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          13
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:39": {
+      "trajectory_sha256": "538542943288d4ceb03e8bc55e8360bbea59cc2659766ae6a8071e503a4e425c",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          13
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:40": {
+      "trajectory_sha256": "41c56867d73da69fd8a01401128e5cec3e94b897d43f93a9af7f626d00d2f005",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:41": {
+      "trajectory_sha256": "03858a3c64496626d8b3d18d7bd29181187fe55decc0dec1bffed14f7cb65da5",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:42": {
+      "trajectory_sha256": "72cf181d22901ab38052fb5c553dd2705300ce2cf0c858b5dfee8802a0d20cc4",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          23
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:43": {
+      "trajectory_sha256": "5a86ee5205023bbb8120ea36695ca71020761de16d7ddb44d769cfe428becaad",
+      "slice_ranges": [
+        [
+          0,
+          15
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:44": {
+      "trajectory_sha256": "102a0fe0fe673bb93857de4969a4a8f423ef6f404839847acccc723b0b9d6344",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          15
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:45": {
+      "trajectory_sha256": "1393b99d2480c9b6441af6de52b6ea809f1bb4fcbcb5a8424594195a6f4da975",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ],
+        [
+          6,
+          50
+        ],
+        [
+          48,
+          59
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:46": {
+      "trajectory_sha256": "8f944ef0e79bcf17165bc1448c08e9a34d43d347e06dfc62faad372a79a2d52a",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          17
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:47": {
+      "trajectory_sha256": "dde7d449b9e61372bb1a7ecb9e04172a6a32823eb01b312db4f602edba329a0f",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          46
+        ],
+        [
+          44,
+          51
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:48": {
+      "trajectory_sha256": "c5da0e74a63c9b0c961d08bb3c9af3551975645ac37968b38c5c08ad5199b0e5",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:49": {
+      "trajectory_sha256": "3afe62b12f565cdd49cf9dea5f443ecc586fcbee784896912f188002870c2673",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          15
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:50": {
+      "trajectory_sha256": "e036881470849c35f804fc30d8f4d3bbd84df246744ae11cb8efaae7888fc12d",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:51": {
+      "trajectory_sha256": "91e5284aeccb364292fa21917e31fabbcf686ea84f5d693fd544ec2cb5bd813c",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:52": {
+      "trajectory_sha256": "c352eabdf4a4774475ecd4642187c222ef6e5be91e8ad7f77cb17065ad4c079b",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          53
+        ],
+        [
+          51,
+          58
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:53": {
+      "trajectory_sha256": "ef04de6b15423e9798c7f4519dadb310a13e79b7c7a4d618f9e60a4e804cebf0",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          52
+        ],
+        [
+          50,
+          59
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:54": {
+      "trajectory_sha256": "cdb5b85fc30110f11b616f845b6b0c7ae79c2ef49074abb6292f24619e860b6e",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          17
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:55": {
+      "trajectory_sha256": "c71ee6799a7fc242d261effceeb55cad8bc9ef70ddd6f60c826dfef4824a2bbf",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:56": {
+      "trajectory_sha256": "e9a867ba1fc8411c60320f943d4faee9f8caa85b85e29d4c8e368b4f3913ca28",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          17
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:57": {
+      "trajectory_sha256": "ef0202a0cf0ffdfd67a60a815a3d29d7dc23d9c531bae2c6b5c5f846d7269eb6",
+      "slice_ranges": [
+        [
+          0,
+          13
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:58": {
+      "trajectory_sha256": "30bf1fa78918fcd46dd7f0d4894510e30bf557787b58ac2c56c97aa0d4b97482",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          54
+        ],
+        [
+          52,
+          59
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:59": {
+      "trajectory_sha256": "c453a743b4c9ec9635283d626f66f743538f36014f4572507a6a510ddddb0297",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:60": {
+      "trajectory_sha256": "00f44ed5398f26c80abb71ace64c256556a2cfa1ae7eda749ad35389fa7b7b10",
+      "slice_ranges": [
+        [
+          0,
+          15
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:61": {
+      "trajectory_sha256": "1c09a0c9f08ab8e949ef18f9d10272e94f78975a275231f7e01d94dfbe48696c",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:62": {
+      "trajectory_sha256": "27137dc02b3410593ad282a13e4bf815549c16ea75c35a4a63732d60158ae9ec",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          37
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:63": {
+      "trajectory_sha256": "480ec4fe3c401a8fb4b7afc508f17aea5c98ffa135ff8233927d5be15e75e4f9",
+      "slice_ranges": [
+        [
+          0,
+          15
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:64": {
+      "trajectory_sha256": "c2fdd81b008324422cd668b209f5e50271a0589bfab7cbb3b0f1265dc5f84d9e",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:65": {
+      "trajectory_sha256": "2f2e218f4d62fefc3c8c184f68c304bab1dba3a0698a71bb8bb4cc23d37fff86",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:66": {
+      "trajectory_sha256": "79d8c7ed1e9543c07b701528cdb478ccb2f0656307a8b1bea0119d407feea71b",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:67": {
+      "trajectory_sha256": "065f593540122d6e6371a485643b1a77a1d851e4f3309f1f1165469aa78d76b7",
+      "slice_ranges": [
+        [
+          0,
+          15
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:68": {
+      "trajectory_sha256": "7eda268a905fdab4bf894a98ef5696f8ad3536365c4af08740bcedb878aa9ef9",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:69": {
+      "trajectory_sha256": "ccb89b8b61bc0a183ad1c236d9cf608049156ca4952783889625ffb5df594f85",
+      "slice_ranges": [
+        [
+          0,
+          27
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:70": {
+      "trajectory_sha256": "a15fd9f0d535036bb8156c8c024779f79ce9cca428a9b2e1cbb9b1923ec2897a",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          22
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:71": {
+      "trajectory_sha256": "cc8cfc951531d0e55b45872c25bc0561e715293c23a7f9aee2ae63cc1078f338",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          36
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:72": {
+      "trajectory_sha256": "c21029b579345d03417def95c2472f6f8cee7e7e6f32b9385d36e2b6b46e94d1",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          50
+        ],
+        [
+          48,
+          57
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:73": {
+      "trajectory_sha256": "f762680e4d28568292fffb60696c319e1ee975868d63c8005e99072db3d48d6c",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:74": {
+      "trajectory_sha256": "85f061668c95906f389af1124606f300a6fa988c2548ccf4b1f79034e22a2599",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          48
+        ],
+        [
+          46,
+          59
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:75": {
+      "trajectory_sha256": "2a69b65408ea38723de19eb4b063bb358b2388a3c99001a22da4b16d48c02a9c",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:76": {
+      "trajectory_sha256": "fb58676d27165a10f39c42d5cfdee5e9984594f1eae08e8e309e62f48f1675ae",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:77": {
+      "trajectory_sha256": "0ebc37a6cf2395fba96448c6fef3b4a9ffd33fb1176cf8c8b1b63d0fff65381c",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          21
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:78": {
+      "trajectory_sha256": "ffe3600d0246bc45a2f0f7730f24708e033bb5700145be8d5c1eb9517ff4c37a",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          31
+        ],
+        [
+          29,
+          48
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:79": {
+      "trajectory_sha256": "354979c2236155fd5cb302e8890b3815cff21415d3882a38c3dcccd948b6b149",
+      "slice_ranges": [
+        [
+          0,
+          15
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:80": {
+      "trajectory_sha256": "f3f982631959ac6b2582272b201fe9eeb81caac052a13af535ab217f02fbdcbd",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:81": {
+      "trajectory_sha256": "1d28424c1a3345e81285923de968d0b08063cff20999b9eee2c75ea41e997f5b",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:82": {
+      "trajectory_sha256": "dd7a6e56fb74be242bc0015c8c83d7fed59366c95740abbde8906400a862e40f",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          29
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:83": {
+      "trajectory_sha256": "941263e85d916874f4ff5f53f499b51f563f1f5d00de20c9bfc11043a0f93cb4",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:84": {
+      "trajectory_sha256": "c2ce436041e56dc98829889b4f4a5945da0fc9c13c06dece0d9669815f14c010",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:85": {
+      "trajectory_sha256": "763c11254135014de0bb417279b2b6cc5cee45f7cb4854df80dc03d5d36c0e06",
+      "slice_ranges": [
+        [
+          0,
+          47
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:86": {
+      "trajectory_sha256": "ef010f15c46987d4d5545bdc6b5302a8ff540916e0603c02eccda35f574a4bf3",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          20
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:87": {
+      "trajectory_sha256": "78ef1aa45fde17a76cc1c11f5d1b8b0f3078d0c42ca1762bc773705e6818d0ed",
+      "slice_ranges": [
+        [
+          0,
+          47
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:88": {
+      "trajectory_sha256": "c224eb2e363cc3fdce9ce4628804736ed62047727e0f91b1c9fede9c76214eb2",
+      "slice_ranges": [
+        [
+          0,
+          47
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:89": {
+      "trajectory_sha256": "5c454cf2bc5972ea8dc17d95369745b01a4a6aba1ecb2ea351c887447b6e2bb8",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ],
+        [
+          7,
+          22
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:90": {
+      "trajectory_sha256": "e3cd01093b9a235420e75f08df6424b51b2de4bc239b800fdb632fe4c3265bf6",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          23
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:91": {
+      "trajectory_sha256": "00f2626805979bb995075cb865083b5d48be6428885da01f59e52ca44ecea047",
+      "slice_ranges": [
+        [
+          0,
+          46
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:92": {
+      "trajectory_sha256": "d0c58d8ad3f3d16e2a769ed3dbed1e260dc096ae1935be240aab3d8617f46e08",
+      "slice_ranges": [
+        [
+          0,
+          48
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:94": {
+      "trajectory_sha256": "4ac0a46e870fb693885589e1d6acc7c1f08725e948b3f0e6aebd8ff3b59b1509",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          41
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:95": {
+      "trajectory_sha256": "ef343b5c5bd410197aeed3d9393016464de3a6751c2c9d75776a3da96629534e",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ],
+        [
+          9,
+          38
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:96": {
+      "trajectory_sha256": "6a08e5526a6392cd2357bf4ca303cf5d87ffb79e164ab50ca799716bd89db3d7",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          18
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:97": {
+      "trajectory_sha256": "4e7f8cc35ce55a0638623297f9c09b082dadd497dd6c8229e1f12a121218c816",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          28
+        ],
+        [
+          26,
+          47
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:98": {
+      "trajectory_sha256": "84c6874c607d1599ac38a468498a19ce88662c035c9c597fa5aed18697a26dbb",
+      "slice_ranges": [
+        [
+          0,
+          47
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:99": {
+      "trajectory_sha256": "0a9f0e4505692d3d66b6ee9fadbe6f2810a75165435ed7d7b8191ff9af6745e1",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          28
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:100": {
+      "trajectory_sha256": "eba1f02d86ff2591600e32f654333cc8b972539dee8e4d633a8efd1ca063b0c8",
+      "slice_ranges": [
+        [
+          0,
+          31
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:101": {
+      "trajectory_sha256": "349d6d8dc03a2a19380ea462a7d30db3f50eb4b42e6c2eae35505d3461af0e3b",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          29
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:102": {
+      "trajectory_sha256": "36949c2f35ca9f1162e27d8b74593548b29a18cbff56f8d408de7841dd9333a6",
+      "slice_ranges": [
+        [
+          0,
+          48
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:103": {
+      "trajectory_sha256": "5754739fecf234f64e579ff2ee9edaad8f9171461b32515175ccdce7364e1de2",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          26
+        ],
+        [
+          24,
+          39
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:104": {
+      "trajectory_sha256": "496aade43129b201199562b103cf14c2cbf30133596f7f0ca80fb97f59067d86",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:105": {
+      "trajectory_sha256": "c8a1a625d4498510865e34a657a5e32939920e93495bc5177f5aeb0be2296773",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          27
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:106": {
+      "trajectory_sha256": "b8cf9dfcaf3faf425df571c83ccf2afad3f43af5a4e1630a8c9fe6727763ffdb",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          14
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:107": {
+      "trajectory_sha256": "a2b412e6c5a9052369370c3e0c0925332e9f1c768b15e5c780b14bcbddd4aef7",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ],
+        [
+          9,
+          24
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:108": {
+      "trajectory_sha256": "43f61a52eb1c0473b768f11774af071edd66906a3987ec417f032f9832b25d20",
+      "slice_ranges": [
+        [
+          0,
+          19
+        ],
+        [
+          17,
+          23
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:109": {
+      "trajectory_sha256": "fc49d977f46fe7714e34da6e0d02ff58199cb1042682431f3ced27bbd81dbee6",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          47
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:110": {
+      "trajectory_sha256": "2d4687f31f5a8293c787735ce21a4e419e9625cce5051dc2721d55fbe7eb91df",
+      "slice_ranges": [
+        [
+          0,
+          38
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:111": {
+      "trajectory_sha256": "e865dbdc75893b4a456212e5e5f655ec1cef7c7284de079a37832b9b2443794d",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:112": {
+      "trajectory_sha256": "57ad08101a577dabc058420ea8ab12edf9f6fac466175e3cf01796738ab3a219",
+      "slice_ranges": [
+        [
+          0,
+          48
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:113": {
+      "trajectory_sha256": "3b561345a8b593aebadeb9ee91a68474d46823862c903c4eb9efb6ec27f02324",
+      "slice_ranges": [
+        [
+          0,
+          50
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:114": {
+      "trajectory_sha256": "45a1a68d9f2fdb13b88cab197e3d0d7d168cf6cd3a53aef60370372f7d5e1e95",
+      "slice_ranges": [
+        [
+          0,
+          19
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:115": {
+      "trajectory_sha256": "fdbb2ef386811125ee1d30842c3b6b7c3d51f9aa76efb45c287e4658b83bae2b",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          13
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:116": {
+      "trajectory_sha256": "1c6e807067db47ab221a6b8bb995f2046fdd18ca04f6a2b2c9dc57394f2b42eb",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:117": {
+      "trajectory_sha256": "ab08c4b4bc041ad28007be16a85f383be000d482840b3b1bdebee5f5b96e8231",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          37
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:118": {
+      "trajectory_sha256": "2feb1a3e35ebd516fdb91da23d7576cfcf1d714221153f0119ae12d745b7931b",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:119": {
+      "trajectory_sha256": "51da9f6ad625dec264556e05332844b0c09a4d55eb1142d7a3c07a5284cbff8d",
+      "slice_ranges": [
+        [
+          0,
+          47
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:120": {
+      "trajectory_sha256": "524cb4aa64ffa9ecf63784994d115e467da89146c97771fbe4cab069824e17fb",
+      "slice_ranges": [
+        [
+          0,
+          49
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:121": {
+      "trajectory_sha256": "743ecbae4e44b8256fe362223c8e4b4baf79d8d53bbec2533bbe9325f29d3979",
+      "slice_ranges": [
+        [
+          0,
+          37
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:122": {
+      "trajectory_sha256": "cb990743e9e637fdab6e10efe224c026e52c43c0bcf0d1b127974cf2df8e9414",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          49
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:123": {
+      "trajectory_sha256": "5c59421c542b9f4d03be45d6c7c35e7cee461cf24b9cfaddc14934ce6b71fe46",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          21
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:124": {
+      "trajectory_sha256": "85b39d7da4072b63a26190271bd6947d3e6afe8843fab65631bed3e9a2c3e4a9",
+      "slice_ranges": [
+        [
+          0,
+          12
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:125": {
+      "trajectory_sha256": "0db9d5ef6e6c548bfcefcfdc15f20aa37976b7aa331494202cc0eb1a2ff5cd63",
+      "slice_ranges": [
+        [
+          0,
+          44
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:126": {
+      "trajectory_sha256": "9fd085c3bd3b39f5f2351b53683e2c78f0c77d733636129a6e6c316bc585444e",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:127": {
+      "trajectory_sha256": "827ca79d203ced7453d340193e1d887b324ef46516fa9bde357651765ff5e51a",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ],
+        [
+          6,
+          14
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:128": {
+      "trajectory_sha256": "ae4ffcb6ff6a277475fced52a269fbcdeebc4abe4efdb47a445c27b012a671cd",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          22
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:129": {
+      "trajectory_sha256": "1989c50d2c6bf5ed42bdceea8d16df8cd3f0b5faf8f0e6c5c9c1f38641726bb2",
+      "slice_ranges": [
+        [
+          0,
+          21
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:130": {
+      "trajectory_sha256": "4788a003c3dfa5721f06bcdc97bcb02e18209900e0fac8364967b68a18cce84e",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          30
+        ],
+        [
+          28,
+          38
+        ],
+        [
+          36,
+          46
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:131": {
+      "trajectory_sha256": "9457498d2d0de63b76a9a2cb38d427c93ffd15ef850d8f4f9854264674c6333a",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          14
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:132": {
+      "trajectory_sha256": "5050decff2ee4410ca1b6ba55bb4094de7aff069d332087f43a8aa16a5670d02",
+      "slice_ranges": [
+        [
+          0,
+          25
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:133": {
+      "trajectory_sha256": "4882a8d6f712ab9a1f208e337af6ec64edc65259c3a0f06ebe20a065cd0f794e",
+      "slice_ranges": [
+        [
+          0,
+          42
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:134": {
+      "trajectory_sha256": "2f859da18a5439e2f183223e51c2e70856528c66ba458cccbd0463f4f257cfdb",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:135": {
+      "trajectory_sha256": "1e33304483f0434d77b20eccd4663cd6dfd29f7edd3d34446a9b54bd9451f7a9",
+      "slice_ranges": [
+        [
+          0,
+          48
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:136": {
+      "trajectory_sha256": "eb642cb9d142a455b08726001367d3bf2913a59d2470ab4c842fbb58f7be5069",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          22
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:137": {
+      "trajectory_sha256": "7f10366e97c9ddbef2eaacca25da09ef34613ad8fea0892542e67c4651face5c",
+      "slice_ranges": [
+        [
+          0,
+          38
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:138": {
+      "trajectory_sha256": "0aba846ec463634041bab964b07d9deae0c5dee00516ceb72ec506e04e65db15",
+      "slice_ranges": [
+        [
+          0,
+          49
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:139": {
+      "trajectory_sha256": "ec78493022b8837d7e7e5d44fc37201237645904cf97eb1c02550665b60ac781",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          22
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:140": {
+      "trajectory_sha256": "d3cdd0abd62c78bf52aefca10f055566dce90014ff44dfcd62e0980979c433d9",
+      "slice_ranges": [
+        [
+          0,
+          47
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:141": {
+      "trajectory_sha256": "4e066e9f6ae162eab0cde66dc98ba415875a201c55654a5f70084246eba4f242",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          48
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:142": {
+      "trajectory_sha256": "ab97c3be580866418fb158e8242759b90a7276bd1e2ccbf285abea8f8f5f7b1c",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          28
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:143": {
+      "trajectory_sha256": "2b0deb81f8b8bd47b5ff46bd6d7359d60e5e3a0f85d7249b20068c04e65f3f70",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          24
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:144": {
+      "trajectory_sha256": "7d76623438ca97ab2e70917ff9532f7888eeda7d29fa0ad72208703ceee3a111",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          32
+        ],
+        [
+          30,
+          46
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:145": {
+      "trajectory_sha256": "957585002fcaa0781c604d99b2590b60948409b2274d7ed10640a8318ff64251",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:146": {
+      "trajectory_sha256": "f4106287e03a23610afc82c08517aae545b0f7a48fa3ae764cf5b12681a86575",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          47
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:147": {
+      "trajectory_sha256": "a9da0e69189b61bff65d75ad120baee363c805bd764159ce238475fc03c56e9a",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          21
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:148": {
+      "trajectory_sha256": "694cdf8627439f7c03c43ce22f5f297c6ba18fd126c82e8b80b88717a9892a20",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:149": {
+      "trajectory_sha256": "cf3e3a9b084c1a4405561878c4d872bf7e4ced2886e6ca00d78579443212b7a5",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:150": {
+      "trajectory_sha256": "dd2cfa502ec24c701395bca55549575b9f2f31b14be71f2107e9d6fc21082068",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          22
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:151": {
+      "trajectory_sha256": "e67559a79e10744a95e4199f7399e4b7bcdab2e15c1de8c997f58a3e0698360c",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          35
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:152": {
+      "trajectory_sha256": "5900093e5ac14c1a0b1e82d28716bfb446e26b9e0d30fc44ee5e8830a8857bc3",
+      "slice_ranges": [
+        [
+          0,
+          47
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:153": {
+      "trajectory_sha256": "e40d456d3d374cc4c0881a8d0d653539240b24ae730c7f17ff2c50e2570343ca",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:154": {
+      "trajectory_sha256": "722b6b0a67f359d8c0a9a783734e56188a79b01abf78a22eb89da08fd0c2b33f",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          32
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:155": {
+      "trajectory_sha256": "b65b5bf2770e46bac87ab23618be6a8e7fb07a409550293e4435e1084bb4004a",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          28
+        ],
+        [
+          26,
+          37
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:156": {
+      "trajectory_sha256": "e0b389d7d74bf1411b79324ff238f1bd64bf9bceaafd8b0d9008d04ede68053c",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:157": {
+      "trajectory_sha256": "fc1d00290d05f809d783f2d5c72f9b7f60407dc328dcd3202dae6aac87182260",
+      "slice_ranges": [
+        [
+          0,
+          36
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:158": {
+      "trajectory_sha256": "42c81d7b00ab97c8dacb8749f99c681eecb47205ec1a49e39f95af8bf3be0a45",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ],
+        [
+          9,
+          35
+        ],
+        [
+          33,
+          45
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:159": {
+      "trajectory_sha256": "c9319706a0f05d2f9ee6a1c137dd5f92c07752a8ced0d219e6e7fb0890b38688",
+      "slice_ranges": [
+        [
+          0,
+          48
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:160": {
+      "trajectory_sha256": "c4bcea526c1a334be168478c1986b8d66c488f80ab7f352c2864de1d4ce255e0",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          38
+        ],
+        [
+          36,
+          47
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:161": {
+      "trajectory_sha256": "08737e3dff5d4c956429338a5252de477adf34c7ff47beee002b258a37576e91",
+      "slice_ranges": [
+        [
+          0,
+          45
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:162": {
+      "trajectory_sha256": "f6cfcf4d839d12c330fa54a11988b5adaf6df52b5a76ea9209a400a8d72ab089",
+      "slice_ranges": [
+        [
+          0,
+          40
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:163": {
+      "trajectory_sha256": "55799220b605e175ce052b6ceac38ab395146ee6a78722789e65db0ffa24baca",
+      "slice_ranges": [
+        [
+          0,
+          13
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:164": {
+      "trajectory_sha256": "04278f2de858dfd39cfa6bfa3ef82231270ca3e844c35c433bff88734caf235f",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:165": {
+      "trajectory_sha256": "9cff14287a1c8006f163f9bcf17e9443dc1f16b987a4e062bb84d7d40f0bed6f",
+      "slice_ranges": [
+        [
+          0,
+          18
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:166": {
+      "trajectory_sha256": "2d5f85cf3f7ff576d4cb933d11344b0c156986a0efe6aa38340e01c242403d76",
+      "slice_ranges": [
+        [
+          0,
+          14
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:167": {
+      "trajectory_sha256": "bb622c812ea77d5dcb8ba93a7fcabcbdb8471e593bb88c2391e6c962904aa0cd",
+      "slice_ranges": [
+        [
+          0,
+          12
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:168": {
+      "trajectory_sha256": "a538cbdec21431e6e3dbfc4b3efeea27b7519c35e7d4888e83f7f3319eaf0b8b",
+      "slice_ranges": [
+        [
+          0,
+          46
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:169": {
+      "trajectory_sha256": "304549cb4047caafdce3f67a72e04f08012f0a5cea5ed18d69324c1a6d73e1b9",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          26
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:170": {
+      "trajectory_sha256": "71d3490c2212bd0d9c15e4b436555f20cefc4bfffdf876d0a0beca5d8f2296cf",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:171": {
+      "trajectory_sha256": "e1423fb094a98cdd6697e54d788d04ca96852cd12db284ff46c0a14a03c4c8cb",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:172": {
+      "trajectory_sha256": "7ab2cdd07b4536bdf636aba8f6ee2dc9c666687e582fc41db850d1730c38664b",
+      "slice_ranges": [
+        [
+          0,
+          13
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:173": {
+      "trajectory_sha256": "7378ce07412407596dfcb14e6232365c58e2bf76bf08a9c8c73474828d2e1ab0",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:174": {
+      "trajectory_sha256": "31dfe18f324169304ec5e9dd46084abfbeef969642c5b549f992124fdd2ac664",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          30
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:175": {
+      "trajectory_sha256": "f333242f60ebcd17e24d654a76d31fc9ac7d34d4ea6dad512d6b0e5eae35885e",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          15
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:176": {
+      "trajectory_sha256": "43eeb577a5d032506b1039f5224a95c43a0f4a3e77eae42a4b48654d9ec770b3",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          18
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:177": {
+      "trajectory_sha256": "717b3b8684e5d2c1078d8636d2037250748d60e6087485b50bbf614df859045e",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          21
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:178": {
+      "trajectory_sha256": "ca40e15e5844bcb2536478838a86f25c36fa1814caf35aafe73963d92ebbf086",
+      "slice_ranges": [
+        [
+          0,
+          17
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:179": {
+      "trajectory_sha256": "adc0a26ba7d8c7986f1cb6c345b445709f86c6bc82be1b8c85f63fa5c8def357",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          20
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:180": {
+      "trajectory_sha256": "82104bac3ae33243c8ef4ab9f1840353cdc05b2477b66264a3bc1b9a78fe5cd8",
+      "slice_ranges": [
+        [
+          0,
+          22
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:181": {
+      "trajectory_sha256": "c44e2756c7946583709c22a2fc020ce9bfd6eef74fa5bd0d0004a420e2acd076",
+      "slice_ranges": [
+        [
+          0,
+          20
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:182": {
+      "trajectory_sha256": "ad482dd4fcadb0b8d397c61a2a2868fc9ac762ba635b8ac96b6e5f5bc4590795",
+      "slice_ranges": [
+        [
+          0,
+          16
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:183": {
+      "trajectory_sha256": "61f847b53e81e75a2fe78890d62c64cd616983401528592774d5d5f8a92f29af",
+      "slice_ranges": [
+        [
+          0,
+          12
+        ],
+        [
+          10,
+          28
+        ],
+        [
+          26,
+          36
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:184": {
+      "trajectory_sha256": "0838d056a2c207276bd495ccf5d0434c08322963c579c6a20d9f26fe888ab16b",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ],
+        [
+          9,
+          38
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:185": {
+      "trajectory_sha256": "dad47fc56d3fffda465d0bf6a3afb2db3602629f45e4ab904cac3046d7a0ae94",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ],
+        [
+          9,
+          29
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:186": {
+      "trajectory_sha256": "4d957bb91a1c1aa675780272cc330f27a36f1a3bf90bcbeaab611cdde1c639b3",
+      "slice_ranges": [
+        [
+          0,
+          23
+        ],
+        [
+          21,
+          94
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:187": {
+      "trajectory_sha256": "62a9315351b7802c16b14385c9004eaacde22df5748a6f761b8e314d1e7c6aa5",
+      "slice_ranges": [
+        [
+          0,
+          15
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:188": {
+      "trajectory_sha256": "8b5598592126a9b3aba7f4e97ad07dd7dd79155e948657c2d3e0fe121b4c50cc",
+      "slice_ranges": [
+        [
+          0,
+          18
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:189": {
+      "trajectory_sha256": "77546a2c20d262c6557adb66664835979269c13b3959c26288c4eea28ba32684",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          21
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:190": {
+      "trajectory_sha256": "10388c1334d0bd8aa9cebff8e0cadd999512a3f28372fcb83041f8b8a6db4c52",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ],
+        [
+          9,
+          32
+        ],
+        [
+          30,
+          38
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:191": {
+      "trajectory_sha256": "e31c1cc09e80e659b8961d5e29161fefa7ed3ad546e1adac23efac8288daf86e",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ],
+        [
+          6,
+          40
+        ],
+        [
+          38,
+          60
+        ],
+        [
+          58,
+          83
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:192": {
+      "trajectory_sha256": "09644791b6ddcfe8c3a130f32e352ed87013416c4b635848543fa86a8e26f59d",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          39
+        ],
+        [
+          37,
+          63
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:193": {
+      "trajectory_sha256": "a3de3f4d1709dda90c0727f936ef9392754a94b3609d1462895eacd46d91bd7c",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          37
+        ],
+        [
+          35,
+          65
+        ],
+        [
+          63,
+          85
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:194": {
+      "trajectory_sha256": "ffc54c42e41027976b2f9b7e9e9333a567ebe9fe44a47e2b0f48d5363afeff1a",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          23,
+          57
+        ],
+        [
+          55,
+          70
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:195": {
+      "trajectory_sha256": "c1fbff04aa92bdab2a579c190b0438ca1fee5ea7044b42a62911a9d144037330",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          15
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:196": {
+      "trajectory_sha256": "6f37ae1327113dfbc9aba4df4a27006513a78740a898b6aa1f57596658a4eb85",
+      "slice_ranges": [
+        [
+          0,
+          27
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:197": {
+      "trajectory_sha256": "2749ccfedf23f99469fc2a7f309764bac3091d1b5105ffaa36949950227cb772",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          19
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:198": {
+      "trajectory_sha256": "d01cfc4471d8f8430fa7629fd99f620aaef74757739721783b86eef1ad49d08c",
+      "slice_ranges": [
+        [
+          0,
+          28
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:199": {
+      "trajectory_sha256": "a9ddb505f18fea0c86dd925e127bed88ffaaa5958d12e570c2d8b64107fe9a7a",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          21
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:200": {
+      "trajectory_sha256": "ca1b51a1dce4433875434bbbab61a4697b0e7c2200b615180c32aadd7284063c",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          22
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:201": {
+      "trajectory_sha256": "1dfe267a4dd0139857eb4b68d0412d9abc7fdee722b40d330c88b176e274d563",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          22
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:202": {
+      "trajectory_sha256": "8f21fbea30d0a58e8d9c48588fc18763cee5e6152595c592adedc731e16ba9a2",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          18
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:203": {
+      "trajectory_sha256": "6d392d3012c1786be69b5a59c5e7e53b6955822757ac72c4e8ff9f3ff0906dd7",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          31
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:204": {
+      "trajectory_sha256": "b78d6fe60865504a5b228ac3f28b1d23763c1f86f42756b02e3d419b32fd638a",
+      "slice_ranges": [
+        [
+          0,
+          13
+        ],
+        [
+          11,
+          35
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:205": {
+      "trajectory_sha256": "ca962d35fb7d02001a82c45f7267db412d68d22a51a6d7301717c6c722d8ec3a",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          21
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:206": {
+      "trajectory_sha256": "7d5d50d77295d647a671d01a62f194ad510d545996cbb584e7671d8bfd8dfffd",
+      "slice_ranges": [
+        [
+          0,
+          17
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:207": {
+      "trajectory_sha256": "c4311b795153cccc5c23d4500e90768bfa41f47e029027f594ba88a2a294d5af",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          56
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:208": {
+      "trajectory_sha256": "f5b1408bd60e2d03fa199e9d26f93bf85ab8f016a88fca6fb447732000f94dc9",
+      "slice_ranges": [
+        [
+          0,
+          12
+        ],
+        [
+          10,
+          36
+        ],
+        [
+          34,
+          50
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:209": {
+      "trajectory_sha256": "144ea9b346efc35da34978c7dd1b7c4f36efd34d0a563068d3e6d5df2fd20ffb",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          25
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:210": {
+      "trajectory_sha256": "87445e4a18f9a719d6a407eb20cce13a9fab9c4e840192538b5a378d706c6258",
+      "slice_ranges": [
+        [
+          0,
+          22
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:211": {
+      "trajectory_sha256": "bed9e136081ae20cc23b028f5de5a6288af250b364a7e2922596fd57813c5f35",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          18
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:212": {
+      "trajectory_sha256": "5d9d80380f734fd07f27a178f4a23674a6cc3dc00b85ede1af2d7db0ea4feca8",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          22
+        ],
+        [
+          20,
+          46
+        ],
+        [
+          44,
+          70
+        ],
+        [
+          68,
+          78
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:213": {
+      "trajectory_sha256": "e6254aee0a5ea9fc5141163a8bae779cb17d9e9b79a517403c1bd1f983aacaa8",
+      "slice_ranges": [
+        [
+          0,
+          20
+        ],
+        [
+          18,
+          55
+        ],
+        [
+          53,
+          80
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:214": {
+      "trajectory_sha256": "a02609e942e797757a904a892ff9f4c97f71952893161b9664d454e77367050d",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ],
+        [
+          8,
+          19
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:215": {
+      "trajectory_sha256": "eb284e0f6584cbb7d1a09ed87fd99f7583046d431caef18cc20654955cf28b92",
+      "slice_ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          29
+        ],
+        [
+          27,
+          35
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:216": {
+      "trajectory_sha256": "09a4ddaef1b833cda099c09ee352f214c9b22da4e5b2a26d2f7606c83a229360",
+      "slice_ranges": [
+        [
+          0,
+          25
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:217": {
+      "trajectory_sha256": "099d3d852d15e2891a1fa0ec25210e28b7d1107a1f89ff3e491e1809780b0bcf",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ],
+        [
+          8,
+          35
+        ],
+        [
+          33,
+          41
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:218": {
+      "trajectory_sha256": "21488b2a37296789ef4f68c6f7cd3abedc95c78947231f7e1a7a581f0f335a85",
+      "slice_ranges": [
+        [
+          0,
+          14
+        ]
+      ]
+    },
+    "data/gold/trace_elephant/trajectories.jsonl:219": {
+      "trajectory_sha256": "7e2791b67a35d8a747f6e76b04803e2aaf180226e5a511f3d8b36681af3b6a05",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ],
+        [
+          9,
+          32
+        ],
+        [
+          30,
+          50
+        ],
+        [
+          48,
+          70
+        ],
+        [
+          68,
+          88
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:0": {
+      "trajectory_sha256": "7c71c10cc309ba80706c689b5d78a6772b471758a4fcbb4692b699b37de92575",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:1": {
+      "trajectory_sha256": "c35dfd82ffe9d0ac6f646a8c680bea383bd541e6564ed03ca7e936fdfbd80b07",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:2": {
+      "trajectory_sha256": "30474349e2a925b2dad15b9d70f20db62814af3407761ca05b8685b2964f7ddd",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:3": {
+      "trajectory_sha256": "a504996001aa5eee3e55011244c5ec203a751791a22665eaaf78a6e039e99f6a",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:4": {
+      "trajectory_sha256": "ba2833deaefb4b4e7caaae4eef99920cf9194ada841d122b38dc5d87f7872db3",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:5": {
+      "trajectory_sha256": "e08d9afb441bb8092f8b1b55eb39460503fa50cc2f2015796b397a8fe17436f2",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:6": {
+      "trajectory_sha256": "8f030ef458a1beca725979c4c8179e0e6ea4e50ea8ae5a723e1b950afcc3b04e",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:7": {
+      "trajectory_sha256": "f922d44b56f6bdfc4589d1adb9cd6b9c5e6695455a12b98723fa49d240a5b1f6",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:8": {
+      "trajectory_sha256": "99f0d8fa0029fe71390faac9f719598fea2f201dba976b7588aab0ddc83afa51",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:9": {
+      "trajectory_sha256": "f37e60553f2bd5627e70dc83bfa386459440fe166ec26e16dadacf39241e1051",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:10": {
+      "trajectory_sha256": "3143df870056e683d3098b49a6ed465b29852eed89047eabb20b117e64f24960",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:11": {
+      "trajectory_sha256": "eda8aabb214586bd74ee7bafc3b2ced87de328cc6aa6a8530eb6abd39c95507e",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:12": {
+      "trajectory_sha256": "3cb2d31e3bfad2fedd3fc3625f8fc1bc73b9895fa4108f9c7663c4cd89b36792",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:13": {
+      "trajectory_sha256": "b3a655f471673a76b8be16f36ff91f1bbbc45d533cf396c19d68efb542ff24de",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:14": {
+      "trajectory_sha256": "1112a2680544743c62e6ad06b3ff639b73e8660383b3960753fee6d84d14040b",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:15": {
+      "trajectory_sha256": "e9788582853ab23bfb1279f78629f1cc2ae2e43ab9b844ed033f713e0a1e8cd7",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:16": {
+      "trajectory_sha256": "7d37743c3cc46e82f521236c4fb1c41a57df96332db96c5bcbb83552675e0ef4",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:17": {
+      "trajectory_sha256": "53ccabc8a899364854f3bb733a9d76b4136c7978c68debf4fc5a78b894b1dc0c",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:18": {
+      "trajectory_sha256": "0da16dbbc5b4abae82427052d2f1100d82eb48c26db7752b00f1e96c7fefdaf8",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:19": {
+      "trajectory_sha256": "39d29ebcc4ce1c2ef5b8fa468cee77ac2c7d344335ac374605e10d2615492b39",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:20": {
+      "trajectory_sha256": "9a903623136517adb134018883bd0786b6d1088001c5e325adf86a2736c00061",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:21": {
+      "trajectory_sha256": "461c6bea2d9587700258ada899967fd7128f20b2cdab76b4ce0d92ddfe8ef140",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:22": {
+      "trajectory_sha256": "e24009a82d086868a81497171b439a39614ffaee8b32ab56d988ef2e0d00b4bc",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:23": {
+      "trajectory_sha256": "cca57334e574ca325ac339e095f7ad3488293ba18c4f111d288c065c0a765b1d",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:24": {
+      "trajectory_sha256": "35166b55a697ae72685bc9fec6209229f333b25d207dc7591c77d13543f365a2",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:25": {
+      "trajectory_sha256": "4df8c7d5bf8fa62a5d94c817ad8903dfcb2714d8613e3f2ce08e00b26901070a",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:26": {
+      "trajectory_sha256": "faf51480b6c2a478ccd071c062193f5df4a841044d2dde6b6dad2820cc68e2a6",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:27": {
+      "trajectory_sha256": "dbe6fddc6872344d9be3ed86d0261783aa6a91a49dd8307bcf137e06e0620079",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:28": {
+      "trajectory_sha256": "4cdd44d788f5c1fcb08f1f9216fe4793ceb75eee4ca0a12daa5b0d9ec037c478",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:29": {
+      "trajectory_sha256": "37263a6d103119101aa03b5c0d217b652961776e6a3f1ff4ddf00793dacfa46f",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:30": {
+      "trajectory_sha256": "74783c989bb58468b83f24a8fc1e31e6256abd9d8b89d7d2b7f2983d02d45505",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:31": {
+      "trajectory_sha256": "87592c21c2488554c35873d8de269c068dc321720a03604627c0413fd5ea5f45",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:32": {
+      "trajectory_sha256": "a569fce06593cae396c90dbca1eb44d2cc212e7e7adb39ef575892579c8d23c5",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:33": {
+      "trajectory_sha256": "daee8a4f2f187431385c21b36bb8319191d8bbc20b462ac482469fcfabcf023c",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:34": {
+      "trajectory_sha256": "12332d6982fa77f7dab51b54361840865250987e8d5c6d7b1b0389e8cca051ec",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:35": {
+      "trajectory_sha256": "c3a114b888b240a26cabec21d1857d91cad0eabe3cf6982179a6cd543b912c38",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:36": {
+      "trajectory_sha256": "8d12455b60a91fc89044db735c6714c3d81c8039cc02be1348b9d16b3f13b0ec",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:37": {
+      "trajectory_sha256": "49257b046d33e07b816d725de243af71e9cb851eb093d3185a8bd2ab5d0735c7",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:38": {
+      "trajectory_sha256": "64e47c2fb99a4113161165f55dda4ccd459f58bbfac587399e9c8aa96af44c4c",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:39": {
+      "trajectory_sha256": "d4b50a6db447e80418f8688930e7bc9518ef4b6f6127e71bc07372d272dec1b0",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:40": {
+      "trajectory_sha256": "d52fa710f6e3d6edb687828dc232f5d32b6a910bc8f0ba2f45dc1a1710474a5b",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:41": {
+      "trajectory_sha256": "0e5b980d4e4ff5ea15f4465a78eb4782201528a931da97959b873f5ddc0e00b5",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:42": {
+      "trajectory_sha256": "81af13cca6561a0a9bbdcd03cb4fb309b721b029f156eafa755ca0e61b670f6a",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:43": {
+      "trajectory_sha256": "21bfa19f4dfa9820067f24d4cf1a9d999f6ffd318909d49bcd90e04f1ddc3825",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:44": {
+      "trajectory_sha256": "e53acd1659919fafc8513b7674e970c5baf23dc27e9d127fed105c7505e0876c",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:45": {
+      "trajectory_sha256": "ebeed6205b0aee39f02d7856cdea53637db1a2d7a46b390cd207c0fb3b3695a7",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:46": {
+      "trajectory_sha256": "784bc51e1b39639830e6c7ca1671796859856f4c3fc6fe6195ff9450b7fc5a2d",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:47": {
+      "trajectory_sha256": "c8822d94ff28661cdb468ef65b6157fc47cf363f9292fa5d6e34658f7d7ae33b",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:48": {
+      "trajectory_sha256": "e6b09f385761c8fbdba1ee0d2caf66b9577c8ada824dd687d69588d60b0dd13e",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:49": {
+      "trajectory_sha256": "036d08d1e532aec350151d207737fc1424fc812da3d08e0679cb77d91a6714ef",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:50": {
+      "trajectory_sha256": "4dcf33b3e63bf84af7386fc73da388f85e72bf9aef619aca002b5b09dbde1bca",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:51": {
+      "trajectory_sha256": "3b4a5f2ee77187f9f0f7670a859696a8fbf5daeaf083975762423677580b25e2",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:52": {
+      "trajectory_sha256": "0c36812e6de92289cbcd2aa380ccbae5d864d52cbc046d5e1b358d107b66039a",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:53": {
+      "trajectory_sha256": "1663557fc965e216525467b549c2a36b44564364e536224adb0efa6e5e0a5226",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:54": {
+      "trajectory_sha256": "34a32f983fd5c612fbd55f0fa50eacb4f1578f3e15695e39443a43e0cb420de1",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:55": {
+      "trajectory_sha256": "5bd48ce2a4702d01759610b6f25088960dad5b0586aa825c37b91e35d12eebbf",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:56": {
+      "trajectory_sha256": "e1614571013757c23635e25381fa04680469aa7186cd1c170c364f236d37b3f3",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:57": {
+      "trajectory_sha256": "6ca636f8590971c78967d8a5984422a79fe7e0595dc5cc42efcddc0667600af3",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:58": {
+      "trajectory_sha256": "49e3ac1a9a59f390a2eae93d8947df99e60c4c98909912a9cae6ed6987b5a6a0",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:59": {
+      "trajectory_sha256": "9cf2029b9d1c8d7b11fa4adc16c23ce6f74d582af11222d1028475ba9a95c57a",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:60": {
+      "trajectory_sha256": "b30f194f4e5f7b15d5cd62bbe7b72f40fdf607c2f7efb367f3df14a02a9d15c8",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:61": {
+      "trajectory_sha256": "a719bf224da3a60f1c5c17e5268c4d530659b4f0e4166a1dd1bfd1244e5cd28e",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:62": {
+      "trajectory_sha256": "540a61571034f227714dddb65d85c670c7635fcecbaa551ef6f89233904053bd",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:63": {
+      "trajectory_sha256": "5c5da0d9c0151f53790ca68f604df84830cfb808c081d7e4562eed616e1897df",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:64": {
+      "trajectory_sha256": "57bffd371ca725865da3c5f6d75cd834124d20e956caad930cf692dc82750e0c",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:65": {
+      "trajectory_sha256": "2983db4f23b5d21752e45c7e554917d452c676e0893e89006e30c2047595477f",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:66": {
+      "trajectory_sha256": "5e833c420ea50b287b0d808b20596a2d858b1ab6ee33e7aa79d4fe93ff09430d",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:67": {
+      "trajectory_sha256": "1d07d4c43e42a2966bbe1af5b4d7f426d6e1dd6a25ba139dcc3e138dc6a9fa02",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:68": {
+      "trajectory_sha256": "bae68b43943027cb7eb768763c4dc5bdf43b714779327c303fb5103d03ccc849",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:69": {
+      "trajectory_sha256": "8bc94cae7fc310f8d1518cd802bfe18a08d1fa57e24c1047886cbd01e58a9ee3",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:70": {
+      "trajectory_sha256": "bbcaee52677fc3eaa21589a1be4db48f962198eebae0ebbfa41ba30f9439a7a0",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:71": {
+      "trajectory_sha256": "02faaf72f6d15cfd83744e8f9c9f7c05fac65cbe1fb6e76e247ef6d823aaf6ee",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:72": {
+      "trajectory_sha256": "2b475faf353a9cbf34d88dfa48abf7c40d9917a76225fe1d61cee960d51f8e23",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:73": {
+      "trajectory_sha256": "4599e61fc216e2061acfb8861c4e5e9b7155638ee811e4fcdc7517a3d6a76e35",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:74": {
+      "trajectory_sha256": "db42b1bbdd996925a208f9edab07536d93736bba0dd01795c83c5ef406d045f2",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:75": {
+      "trajectory_sha256": "4f16fe9afc0046c68282090cd897952326a412f4af5070e2119c66a58cc191d3",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:76": {
+      "trajectory_sha256": "2ddf114cf3e773f191dc6c8fe562c33135e6d6a4d57884edde63fca663af4689",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:77": {
+      "trajectory_sha256": "47b208a1c4f5938dd13f8bf4e52783dbf341afbdefcdfe0f2670d831473a79fa",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:78": {
+      "trajectory_sha256": "b1b332f01015e749e4ab6c71136d98caf2809db025eeb1ab307737a6ee100b69",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:79": {
+      "trajectory_sha256": "e1fa1f1415f5ede9c5eba838fea76780b10a7f6ef415854e1563cc631cd33dcd",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:80": {
+      "trajectory_sha256": "dfdfd6cb9c37abb1a0c25fd03751b1e6891c4cc2cbd209d6f017f52b8bd3ba4c",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:81": {
+      "trajectory_sha256": "4c19217c27be9025bb3b47ea8bce3dd311cd70854daaeece8be6b2130377e94b",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:82": {
+      "trajectory_sha256": "517b12e41e61b45710a6118c9c3df4dd3b100aa19609af07b4ceafb2bef66de2",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:83": {
+      "trajectory_sha256": "cc819d1a383038494c22b7d904ae8419bd8726fd1ac510b0d759176c653614ca",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:84": {
+      "trajectory_sha256": "b6ab4cd58a85b709d6246dab984567348ef7bd44798eb2f19180a578f8151dd3",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:85": {
+      "trajectory_sha256": "f4e84c21c509a7089cad5a22e692df19423d00a01e966f5b93c32780eb287d54",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:86": {
+      "trajectory_sha256": "5a700909ea860b99c8fb5745d65fd62c075354683e0e98106ea8e38d4909a88f",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:87": {
+      "trajectory_sha256": "90e50ef7d931bba26c0a1c8f4e9b091c29e48d23ec4c65ab7d9dc98f7726443e",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:88": {
+      "trajectory_sha256": "13c6176222b20e6f40314e41d26b801a49627aa014cd5f93f976da2758a8e877",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:89": {
+      "trajectory_sha256": "2963a7957e3e90f963a1d3e130923443a9e38adf3e5125edb37e169f4e8508ba",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:90": {
+      "trajectory_sha256": "f6a129f519f40ee3c42aaba37bc57699aa81ad982c2e8e42498e6ee8f3015ce7",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:91": {
+      "trajectory_sha256": "6ed897c03a5e16660ebafb2255fa8d7832a72ef90d60729c225f0a8118cc880a",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:92": {
+      "trajectory_sha256": "2f926e1cc4911c117a2917f48f9d20ac148b7643091f0b2b1d163439db1e48df",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:93": {
+      "trajectory_sha256": "3aa6bb1c398a0b46ac5ba41bc49ed8a1b79979334ae9571b5c3e2188d0fdd581",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:94": {
+      "trajectory_sha256": "92bb347d739587cc496b65fa006783bae3e6f897af54f2e87751fdca0993e26a",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:95": {
+      "trajectory_sha256": "04ad2b8300b66a8fdfe5e34100fa1c5426033d77fb0a0710bba0d89aba06e4e5",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:96": {
+      "trajectory_sha256": "ee134f61a2d47aa9f42a231fbb0c6b08170ad7c0eec64281480b8b1e4c388748",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:97": {
+      "trajectory_sha256": "3d433f2f513e0fd93ee35cfd9ac40bc611167a25f61adc3f49f9f7ba52cee1a9",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:98": {
+      "trajectory_sha256": "ae5689141d7483e9c4381aec253dc5a32892644c73bc3e3a5bb95da1d16adb0d",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:99": {
+      "trajectory_sha256": "c8de34fd5c8fbba3ecf25e6bdd3eb09750259d144e7d761507a3830c810c947c",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:100": {
+      "trajectory_sha256": "9e28b9eab64b7db320c3f63b880dbca05df4293b385b665279ebc57419e101ad",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:101": {
+      "trajectory_sha256": "d9448ce5ef17098d0d42f4033d8ace85f4d0adcfe29f3db16b790a1a6d9ac59a",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:102": {
+      "trajectory_sha256": "abf1e7986097b8f98f09b6a0a8f2478e5804857fac45ef732daba06cecd43820",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:103": {
+      "trajectory_sha256": "2da0ee8f2a4405f4743612d0e0d1a7f71e1d2578cf9e20ce282f41d06f999554",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:104": {
+      "trajectory_sha256": "f466a2c6cf7e24779824a6314f98cf1c8879144b8c2182ebee0029187386d0c3",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:105": {
+      "trajectory_sha256": "69c4379024e798557a5afeafe25eb91217e0e364ff78c6af8ba45782d3b5c940",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:106": {
+      "trajectory_sha256": "5d05a75df2449beb2ad6d02624f761caac28836cb7bac0eb2a06b829bec0174a",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:107": {
+      "trajectory_sha256": "f649fcd6a7d7d1b2cf4d3781d42c2a504203cdd3a42be03fad5be95c3466ee1b",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:108": {
+      "trajectory_sha256": "5bbe8bc46e0dead13d2b02122b692708bbfd0ebb9cc67644bf29f62c31290ab9",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:109": {
+      "trajectory_sha256": "6fcc76c8a41f9385ff22b8e66db61031643271018ae2371caf3a05665339f2e6",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:110": {
+      "trajectory_sha256": "aeb92158821c33880220b28c70b504854907995549209d254de9df5ab06ef057",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:111": {
+      "trajectory_sha256": "3e0460109c856bda29c9aa0199f8b02bc4a3fc162849be431f08634f26d996ef",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:112": {
+      "trajectory_sha256": "3ef96ead23b0d5c73dd34c817302bf09b18ab6c8b20b1ea802449462869a39cd",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:113": {
+      "trajectory_sha256": "06af15fb3d40dde3249c2abc206bcc7756abe9813dae88686e26939f2366f630",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:114": {
+      "trajectory_sha256": "baee3d237f388d554c2c7c9bb62706cb28e3eadff7362fa8ecd48a2e9070de6f",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:115": {
+      "trajectory_sha256": "cd305629796a67ffbd9e909dba573d125ad5600f9b6f0487b800b9c5cb4df2f5",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:116": {
+      "trajectory_sha256": "75f824adb4177ea177e1f5a73bcd3625db3b95ab31527d32574f681c24993c4e",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:117": {
+      "trajectory_sha256": "23753be351c6bc01ffb204f9bc4ef9a42259c65efaf827f92a9010e44ebb9a5a",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:118": {
+      "trajectory_sha256": "2d31a42f51998d60dab25cfbfee6ea682fb62023405c7d5772db42725d2a0f00",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:119": {
+      "trajectory_sha256": "4c54d88a7ab7de3ba8f71ed8f5d8d08f5366c67e85cd4c1134b283fedf8dafca",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:120": {
+      "trajectory_sha256": "42384b03655e380bbefed871b3cf5531639604e251f05bb59eb144725d344a82",
+      "slice_ranges": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:121": {
+      "trajectory_sha256": "dcd43066cf730842a0a0df3018cb0466a6500fd39cbe7a558ac654117302877a",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:122": {
+      "trajectory_sha256": "b598af8db93c888b179185e9d029b7227bee3968329f5f063d0309c6c229c813",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:123": {
+      "trajectory_sha256": "7821958713a77b9dc6222d16f90a4aaea23e3f3be9cbfd02c5181e3dca158219",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:124": {
+      "trajectory_sha256": "99052f5bc12d1290853dc7d105c2e7b23fc414e007ad4f369cee4c5d2c8905be",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "data/gold/who_when/algorithm_generated.jsonl:125": {
+      "trajectory_sha256": "0574c6b19035831505471894b61f8b3e3b40aeedead1e0aca97ac30e8efc51c2",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:0": {
+      "trajectory_sha256": "da19df2b3aaa6ae35e357067361ee5c30c43c23d0fb8113941c5b51dc3b09991",
+      "slice_ranges": [
+        [
+          0,
+          24
+        ],
+        [
+          22,
+          29
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:1": {
+      "trajectory_sha256": "ab8853447cc7d3d8c23bc66fba8cd909b1632286aa3ba4c439c60206fcb70e03",
+      "slice_ranges": [
+        [
+          0,
+          29
+        ],
+        [
+          27,
+          81
+        ],
+        [
+          79,
+          86
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:2": {
+      "trajectory_sha256": "44e3b5dfd2688de4341b6909100e1f83414f8a0ff960f8f6386c2f2614ee21fe",
+      "slice_ranges": [
+        [
+          0,
+          14
+        ],
+        [
+          12,
+          78
+        ],
+        [
+          76,
+          93
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:3": {
+      "trajectory_sha256": "cd7505ee3d1eec7065538877eef69bc3c27515ae60d6c704846521415683b629",
+      "slice_ranges": [
+        [
+          0,
+          12
+        ],
+        [
+          10,
+          17
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:4": {
+      "trajectory_sha256": "80c7ceff32235a2bbf2bcfb5d4edc091d7aba35ad5e29a4683ddbf500f74315c",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ],
+        [
+          9,
+          20
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:5": {
+      "trajectory_sha256": "c6e38034d89a1d5dd0a2f3461dda7fc38bcc36da58a482dd82fffb717061a2ea",
+      "slice_ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:6": {
+      "trajectory_sha256": "3fb1a4eba7dc04af0e4627e6b97432d38d9b7f711c4620cb05759ec947564078",
+      "slice_ranges": [
+        [
+          0,
+          20
+        ],
+        [
+          18,
+          25
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:7": {
+      "trajectory_sha256": "1f32ab2bb4035923cce4e5d24a5bd237cda5c03ccdd6dbf1764956bf55922068",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ],
+        [
+          8,
+          77
+        ],
+        [
+          75,
+          83
+        ],
+        [
+          81,
+          116
+        ],
+        [
+          114,
+          129
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:8": {
+      "trajectory_sha256": "d178bcea3921e6e600c257ec14a8ffd04d0b74be0feae0dced26ed76f38b9e36",
+      "slice_ranges": [
+        [
+          0,
+          95
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:9": {
+      "trajectory_sha256": "239415ca876505d37df0d9d3e30f6676a910540b691131ef2c996928bfdeff21",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ],
+        [
+          8,
+          40
+        ],
+        [
+          38,
+          44
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:10": {
+      "trajectory_sha256": "65615f969761a5d2db19974c1998202228963b246dd6f6644ca2cf89076504f2",
+      "slice_ranges": [
+        [
+          0,
+          114
+        ],
+        [
+          112,
+          130
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:11": {
+      "trajectory_sha256": "8dbbca270d4185490352d85f99d50855e03bfee691f7e031435cdde649ac4f1c",
+      "slice_ranges": [
+        [
+          0,
+          16
+        ],
+        [
+          14,
+          20
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:12": {
+      "trajectory_sha256": "8cceb305e1334c07dcda981c48455636f91b4f9cb6332a7bcc52937287cd071d",
+      "slice_ranges": [
+        [
+          0,
+          51
+        ],
+        [
+          49,
+          53
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:13": {
+      "trajectory_sha256": "d7ae0c96c942be230181643aec989e8f224be79d81c76ab6512ecd588c195d2b",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ],
+        [
+          8,
+          32
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:14": {
+      "trajectory_sha256": "a37c9594abd1ae3d505d7fe5a2a7db43a75976844b0351f94bedefe867aaf163",
+      "slice_ranges": [
+        [
+          0,
+          22
+        ],
+        [
+          20,
+          127
+        ],
+        [
+          125,
+          129
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:15": {
+      "trajectory_sha256": "805512904212eeeeef89f5fcb38daab6ca88684947c0ba66104b222cd7b557de",
+      "slice_ranges": [
+        [
+          0,
+          11
+        ],
+        [
+          9,
+          21
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:16": {
+      "trajectory_sha256": "fc4f178fad41a67ece2a8b497b4a5a02b2a7d4da3b11cb5416dae75139f2632a",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          32
+        ],
+        [
+          30,
+          37
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:17": {
+      "trajectory_sha256": "e69e2937b92a630bec50d72e91547a19c051a02ad956eaeee93cab6455d0ba7a",
+      "slice_ranges": [
+        [
+          0,
+          23
+        ],
+        [
+          21,
+          31
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:18": {
+      "trajectory_sha256": "7d967cd770e1928dd86bdccdf5ab7438c201c3cbee9021320e9f8f6769339bb9",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ],
+        [
+          8,
+          67
+        ],
+        [
+          65,
+          69
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:19": {
+      "trajectory_sha256": "2eab4f99787171dbf6f1ce140e239bdb258065a79ae744dffeba942136abfe3b",
+      "slice_ranges": [
+        [
+          0,
+          59
+        ],
+        [
+          57,
+          67
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:20": {
+      "trajectory_sha256": "8dc14580f8a49587b472ffc9d21787836334e38be484f57415687134d88fa4f0",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          25
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:21": {
+      "trajectory_sha256": "7c9c02259482ab430400ad8498c0cb43aaf4a543c68269fe511a0c2d53120b37",
+      "slice_ranges": [
+        [
+          0,
+          19
+        ],
+        [
+          17,
+          24
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:22": {
+      "trajectory_sha256": "147f84a7b0a11b98d528ca1a95737d7f68aab0f676e221c5f993d53a9cd71388",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ],
+        [
+          8,
+          66
+        ],
+        [
+          64,
+          74
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:23": {
+      "trajectory_sha256": "096dbd05619d5ba4796af7ec346cf5b2fef12021423514560621842efd3f9b57",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:24": {
+      "trajectory_sha256": "f708bc2a4a8c002562a87f618d24054a8657803efa11f43834482e677febab20",
+      "slice_ranges": [
+        [
+          0,
+          16
+        ],
+        [
+          14,
+          20
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:25": {
+      "trajectory_sha256": "62bf740959f735963b49727ede2317ceccd09579a240cb99fe411d4cf0981eea",
+      "slice_ranges": [
+        [
+          0,
+          28
+        ],
+        [
+          26,
+          33
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:26": {
+      "trajectory_sha256": "0071d4aba4c4adfb73d452809b77c8509a4c60c0e84799c996882a5f100a0f01",
+      "slice_ranges": [
+        [
+          0,
+          47
+        ],
+        [
+          45,
+          51
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:27": {
+      "trajectory_sha256": "2bb7c59bac22fe1fae72e9dfccc49a0ffbe32b3fb668fbfcaf628ca4a82dfd92",
+      "slice_ranges": [
+        [
+          0,
+          27
+        ],
+        [
+          25,
+          32
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:28": {
+      "trajectory_sha256": "668dc3920103493ea6c9ba48a456811a5f07587296f3889194fc33c3587f7b63",
+      "slice_ranges": [
+        [
+          0,
+          13
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:29": {
+      "trajectory_sha256": "39c314fda8e757ef82a0bf052158a68a9cc7ce8b2284132018e9bdbceedb9048",
+      "slice_ranges": [
+        [
+          0,
+          18
+        ],
+        [
+          16,
+          117
+        ],
+        [
+          115,
+          121
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:30": {
+      "trajectory_sha256": "aed879a700efcd31faf4703338b6219e0f8578e30a2828955bb477936b3af85c",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          32
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:31": {
+      "trajectory_sha256": "bff33a2fcf0637ad0afc96a4c65739d9be46b2b7cbfa70952d3a8c077c3d406b",
+      "slice_ranges": [
+        [
+          0,
+          12
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:32": {
+      "trajectory_sha256": "e78bc27b2d84b18b86c774ed05f659696aa97f16f91ca7cb9b92cf998d57aefa",
+      "slice_ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:33": {
+      "trajectory_sha256": "6fe73b2def99b5fc6e86b8285db7df18bb63bf37f245624aaa7046d8fccef619",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:34": {
+      "trajectory_sha256": "c4c8a1c34294ef6c8b90c6d24636308e2edc9980422dc5f060ff1f3f1922fbcd",
+      "slice_ranges": [
+        [
+          0,
+          39
+        ],
+        [
+          37,
+          44
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:35": {
+      "trajectory_sha256": "9663813126531057f647a005d6301aeadedf68a09133ebbf626e2803dd541fe1",
+      "slice_ranges": [
+        [
+          0,
+          87
+        ],
+        [
+          85,
+          91
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:36": {
+      "trajectory_sha256": "6a954d6cd5eeff27dc2bc4daa6822cb3f64b325ee000dd50d7f8b61d54ab38b0",
+      "slice_ranges": [
+        [
+          0,
+          52
+        ],
+        [
+          50,
+          59
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:37": {
+      "trajectory_sha256": "8b37dab39ec9ed6c78b574be32f7bc1632d9954aa09e04e3f55beb106aa3ab56",
+      "slice_ranges": [
+        [
+          0,
+          52
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:38": {
+      "trajectory_sha256": "ceaa62aac29f8b24a4cf83a3581eae9db808f4367990e099cc07abd39326b46f",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ],
+        [
+          8,
+          47
+        ],
+        [
+          45,
+          49
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:39": {
+      "trajectory_sha256": "224a1ef091111b7834abc2f485e60ce908b0d82c9dd2ead739ea13ee697697be",
+      "slice_ranges": [
+        [
+          0,
+          12
+        ],
+        [
+          10,
+          17
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:40": {
+      "trajectory_sha256": "39ed32d405ca7ba42c793087584046b460607110c14c899edb7ec7ffe9b5ac83",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          78
+        ],
+        [
+          76,
+          83
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:41": {
+      "trajectory_sha256": "218b1e98a0fa4f6914a04acbbb9cfb291f2a48e5509e12ca90fd6d483eac8d67",
+      "slice_ranges": [
+        [
+          0,
+          27
+        ],
+        [
+          25,
+          32
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:42": {
+      "trajectory_sha256": "279fef47f369a9047d6b00be4c8e0026a9da4cd9c10d5669dbb94607008c1744",
+      "slice_ranges": [
+        [
+          0,
+          16
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:43": {
+      "trajectory_sha256": "43eab7512aba566d420ac3a8da2cb5a7b6c4fd0d51cc400f0c432ae48e99a449",
+      "slice_ranges": [
+        [
+          0,
+          10
+        ],
+        [
+          8,
+          113
+        ],
+        [
+          111,
+          124
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:44": {
+      "trajectory_sha256": "1619368f1e29cb6d6062c7e7f0386f62f511205876cbe5854b882ed08f780818",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          21
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:45": {
+      "trajectory_sha256": "42d90d3e45589399cbdb041a8070a61148a3d25fdc9fbb4d9dce8b84fd0d8055",
+      "slice_ranges": [
+        [
+          0,
+          18
+        ],
+        [
+          16,
+          128
+        ],
+        [
+          126,
+          130
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:46": {
+      "trajectory_sha256": "d8fd40bbb79c9bd297c5b795882979945e30eb393d84682aaa2568a9a8597b80",
+      "slice_ranges": [
+        [
+          0,
+          18
+        ],
+        [
+          16,
+          64
+        ],
+        [
+          62,
+          67
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:47": {
+      "trajectory_sha256": "4b97b950aa29f2892d5561d21b47b27ecf4fe31380ba66c8ea33f2e360aad31b",
+      "slice_ranges": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:48": {
+      "trajectory_sha256": "5669b23749ee259348131d717cc1f98fd84178060bbc1d533b16071d67761f02",
+      "slice_ranges": [
+        [
+          0,
+          16
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:49": {
+      "trajectory_sha256": "d7fada974c44c072154635357c06aa4bda41b81ceb16ff6684601d551f60cf84",
+      "slice_ranges": [
+        [
+          0,
+          19
+        ],
+        [
+          17,
+          106
+        ],
+        [
+          104,
+          113
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:50": {
+      "trajectory_sha256": "0ccfea2f4436327b3d0abb328006dc81c390f51576fe4305b3df1b13d0ed78ed",
+      "slice_ranges": [
+        [
+          0,
+          33
+        ],
+        [
+          31,
+          115
+        ],
+        [
+          113,
+          123
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:51": {
+      "trajectory_sha256": "cfe011a7a9c6da69b2c3a571d075adf57be6e8ab4fde1e8c120c659e4cc7f8c3",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          21
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:52": {
+      "trajectory_sha256": "9c75ddaea111b651436b547ac5cefb1bb28f7a5f57c6f29c9b37fa9303d7d6d5",
+      "slice_ranges": [
+        [
+          0,
+          24
+        ],
+        [
+          22,
+          28
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:53": {
+      "trajectory_sha256": "88d53bc205d9bd90afb1b2bec203eb2340de6404c89d7984eb31cbce3f8c809f",
+      "slice_ranges": [
+        [
+          0,
+          15
+        ],
+        [
+          13,
+          19
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:54": {
+      "trajectory_sha256": "33c97f0a139ea20def34a5afaf3b2f4e6431727cddc657d771e02802b5d0ac1f",
+      "slice_ranges": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          36
+        ],
+        [
+          34,
+          40
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:55": {
+      "trajectory_sha256": "1d4dd4621ea10743c7a351e945a2eabab26c90f56ea97d91915463188abc1728",
+      "slice_ranges": [
+        [
+          0,
+          29
+        ],
+        [
+          27,
+          123
+        ],
+        [
+          121,
+          129
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:56": {
+      "trajectory_sha256": "bb9195f27c880671cb87be8dd91112260a2cb0a20e801620d56d4b910ccc0b1b",
+      "slice_ranges": [
+        [
+          0,
+          12
+        ],
+        [
+          10,
+          17
+        ]
+      ]
+    },
+    "data/gold/who_when/hand_crafted.jsonl:57": {
+      "trajectory_sha256": "27e566209204db07509f9f83b965666be28c31f75ab483949ac7986e4cde1569",
+      "slice_ranges": [
+        [
+          0,
+          86
+        ],
+        [
+          84,
+          106
+        ]
+      ]
+    }
+  }
+}

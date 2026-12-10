@@ -1,8 +1,8 @@
 import json
 
 from core.chat_models import get_chat_model
-from data.final_schema import AgentBehavior, Trajectory
-from method_slicing.base import SlicingMethod
+from data.final_schema import Trajectory
+from method_slicing.base import SlicingMethod, slices_from_ranges
 from method_slicing.fixed_step import FixedStepSlicing
 
 from .base import FailureAttributionMethod, FailureAttributionOutput
@@ -101,7 +101,7 @@ class StepByStepMethod(FailureAttributionMethod):
                 "future": step_by_step_future_prompt,
             }[context_direction]
         else:
-            semantic_slices = _slices_from_ranges(
+            semantic_slices = slices_from_ranges(
                 behaviors,
                 precomputed_slice_ranges,
             )
@@ -159,30 +159,3 @@ class StepByStepMethod(FailureAttributionMethod):
                 )
 
         return FailureAttributionOutput(pred_step_index=-1, **total_cost)
-
-
-def _slices_from_ranges(
-    behaviors: list[AgentBehavior],
-    slice_ranges: list[list[int]] | None,
-) -> list[list[AgentBehavior]] | None:
-    if not slice_ranges:
-        return None
-
-    slices = []
-    next_start = 0
-    for current_range in slice_ranges:
-        if not isinstance(current_range, list) or len(current_range) != 2:
-            return None
-        start, end = current_range
-        if (
-            type(start) is not int
-            or type(end) is not int
-            or start != next_start
-            or end <= start
-            or end > len(behaviors)
-        ):
-            return None
-        slices.append(behaviors[start:end])
-        next_start = end
-
-    return slices if next_start == len(behaviors) else None

@@ -59,20 +59,21 @@ pointer. Docker build cũng tự từ chối pointer nếu quên `git lfs pull`.
 sample còn thiếu. Lệnh này không gọi Ollama và không ghi file:
 
 ```bash
-bash run-with-gpu.sh --model qwen3:32b --dry-run
+bash run-with-gpu.sh qwen3:32b --dryrun
 ```
 
-Runner từ chối chạy nếu thiếu `index.json` hoặc thiếu file result được liệt kê
-trong index. Không truyền `--allow-fresh` khi muốn tiếp tục từ checkpoint cũ.
+Runner tự bắt đầu thí nghiệm mới nếu chưa có checkpoint. Nếu đã có file kết
+quả mà thiếu `index.json`, hoặc thiếu file kết quả của cấu hình đang dùng
+được liệt kê trong index, runner từ chối chạy để bảo vệ tiến độ.
 
 ## 4. Chạy model và lưu kết quả ra host
 
 Với GPU NVIDIA được cấp cho Docker, chạy từng model một:
 
 ```bash
-bash run-with-gpu.sh --model qwen3:32b
-bash run-with-gpu.sh --model deepseek-r1:32b
-bash run-with-gpu.sh --model glm-4.7-flash:q8_0
+bash run-with-gpu.sh qwen3:32b
+bash run-with-gpu.sh deepseek-r1:32b
+bash run-with-gpu.sh glm-4.7-flash:q8_0
 ```
 
 Script kiểm tra GPU, khởi động Ollama trong container, tự pull model vào Docker
@@ -80,15 +81,16 @@ volume `trajectory-slicing-ollama-models`, rồi chạy job. Kết quả đượ
 vào thư mục `outputs/` của project trên máy host. Khi job kết thúc hoặc lỗi,
 container Ollama được dừng; model trong volume và checkpoint trên host vẫn còn.
 
-Thêm `--context-length N` nếu cần đổi context. Mặc định: Qwen 32768,
-DeepSeek 131072, GLM 202752. Context lớn cần thêm VRAM; chế độ GPU kiểm tra
+CLI chỉ nhận tên model và `--dryrun`. Context mặc định: Qwen 32768,
+DeepSeek 131072, GLM 202752; sửa `DEFAULT_CONTEXT_LENGTHS` trong
+`src/run_local.py` nếu cần đổi. Context lớn cần thêm VRAM; runner kiểm tra
 model có thực sự dùng VRAM trước khi bắt đầu xử lý sample.
 
 ## 5. Tiếp tục và đẩy kết quả về Git
 
 Nếu job bị ngắt, chạy lại đúng lệnh model ở bước 4. Các sample `complete` được
 bỏ qua; sample `failed` được thử lại. `token_limit_exceeded` chỉ được thử lại
-khi tăng `--context-length`. Mỗi sample được ghi checkpoint ngay sau khi xong.
+khi tăng context trong code. Mỗi sample được ghi checkpoint ngay sau khi xong.
 
 Để đồng bộ kết quả từ máy GPU về repo:
 
