@@ -25,6 +25,8 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# Keep Git Bash from converting the container's volume path to a Windows path.
+MSYS2_ARG_CONV_EXCL="${MSYS2_ARG_CONV_EXCL:+$MSYS2_ARG_CONV_EXCL;}type=volume," \
 docker run -d --rm --gpus all \
   --name "$ollama_container" \
   --mount type=volume,source=trajectory-slicing-ollama-models,target=/root/.ollama \

@@ -46,6 +46,9 @@ cấu hình đang dùng không tồn tại, runner báo lỗi để tránh làm 
 
 ## Chạy Ollama trong Docker với GPU NVIDIA
 
+Trên Windows với Docker Desktop, chạy các lệnh Bash bằng Git Bash. Script giữ
+nguyên đường dẫn volume bên trong container để Git Bash không đổi sang đường dẫn Windows.
+
 Chạy từng model một:
 
 ```bash
