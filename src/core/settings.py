@@ -9,6 +9,7 @@ load_dotenv()
 
 class Config:
     model_temperature: int = 0
+    openai_api_key: str | None = os.getenv("OPENAI_API_KEY")
     openrouter_api_key: str | None = os.getenv("OPENROUTER_API_KEY")
 
 

@@ -15,6 +15,7 @@ class FailureAttributionOutput(BaseModel):
     input_tokens: int
     output_tokens: int
     cached_tokens: int
+    usage_missing_calls: int = 0
 
     @field_validator("pred_step_index")
     @classmethod

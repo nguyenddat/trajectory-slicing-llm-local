@@ -1,15 +1,67 @@
-# Chạy thí nghiệm trajectory slicing với Ollama local
+# Chạy thí nghiệm trajectory slicing với Ollama hoặc API tương thích OpenAI
 
 Đây là bản rút gọn của `trajectory-slicing-code` để chạy Qwen, DeepSeek và GLM
 trên máy GPU. Cấu trúc module trong `src/`, dữ liệu `data/gold/`, cấu hình thí
 nghiệm và định dạng kết quả tương thích với project gốc. Chạy từng model bằng
 `run-with-gpu.sh`; script tự khởi động Ollama trong Docker.
 
-Entry point duy nhất là `src/run_local.py`; cấu hình và các hàm chạy thí nghiệm
-đều nằm trong file này.
+Ollama dùng `src/run_local.py`. Các endpoint hỗ trợ Chat Completions dùng `src/run_openai.py`.
 
 Xem [DEPLOY.md](DEPLOY.md) để biết cách dùng Git, Git LFS, clone lên máy GPU và
 đẩy kết quả về GitHub.
+
+## Chạy qua API tương thích OpenAI
+
+Với Docker, đặt khóa trong `.env` hoặc export biến môi trường tương ứng. Build image
+từ thư mục dự án rồi chọn một lệnh chạy theo thứ tự `BASE_URL MODEL_NAME`.
+
+```bash
+docker build -t trajectory-slicing-llm-local .
+
+# OpenRouter (OPENROUTER_API_KEY)
+bash run-with-api.sh https://openrouter.ai/api/v1 openai/gpt-4o-mini-2024-07-18
+
+# OpenAI (OPENAI_API_KEY)
+bash run-with-api.sh https://api.openai.com/v1 gpt-4o-mini
+```
+
+Script chạy trực tiếp qua API, không cần GPU hay Ollama. Kết quả được lưu trong `outputs/`.
+
+### Chạy trực tiếp bằng Python
+
+Cài thư viện từ `requirements.txt` và đặt `OPENAI_API_KEY` trong `.env` hoặc biến
+môi trường. Có thể truyền `--api-key` trực tiếp nhưng khóa có thể lưu trong lịch sử lệnh.
+
+```bash
+python src/run_openai.py --model_name gpt-4.1-mini --base_url https://api.openai.com/v1
+python src/run_openai.py --model_name vendor/model --base_url https://gateway.example/v1
+```
+
+Mặc định runner chạy ngay 20 cấu hình All-at-once và 16 cấu hình Step-by-step trên toàn bộ
+dữ liệu. Một mẫu có thể phát sinh nhiều request tính phí. Chỉ dùng endpoint được phép
+nhận dữ liệu và khóa API tương ứng. URL mặc định là `https://api.openai.com/v1`.
+Client tự thêm `/chat/completions`. Chạy lại cùng model và URL để tiếp tục từ checkpoint
+trong `outputs/experiments/e001_latency_accuracy_tradeoff/openai-<model>-<hash-url>/predictions/`.
+Endpoint quản lý giới hạn context nên runner ghi `context_length` là `null`.
+
+### GPT-4o mini qua OpenRouter
+
+Đặt `OPENROUTER_API_KEY` trong `.env` rồi chạy
+
+```bash
+python src/run_openai.py --model_name openai/gpt-4o-mini-2024-07-18 --base_url https://openrouter.ai/api/v1
+```
+
+Riêng `gpt-4o-mini` và `gpt-4o-mini-2024-07-18` (có hoặc không có tiền tố `openai/`)
+chỉ chạy Step-by-step với cửa sổ centered, past và future ở các độ dài 5, 7, 9, 11, 13.
+Trong `trajectory-slicing-code/src/results`, 20 cấu hình All-at-once và Step-by-step
+không slicing đã chạy qua đủ 476 mẫu. Runner bỏ qua cả các lỗi cũ trong 21 cấu hình này.
+Các file `fixed_step_N__step_by_step.json` cũ không được tính là cửa sổ centered.
+
+`data/gpt-4o-mini-2024-07-18.json` lưu 216 dự đoán và 9 mẫu vượt context từ hai file
+`fixed_step_centered_{5,7}__step_by_step.json` của model ngày 2024-07-18. Runner dùng lại
+các mẫu khớp SHA-256 cho mọi tên trên, kể cả khi đổi endpoint. Với dữ liệu hiện tại,
+lần đầu còn 254 mẫu centered 5, 473 mẫu centered 7 và 13 × 476 mẫu khác, tổng 6.915 lượt.
 
 ## Chuẩn bị trên máy GPU Linux
 
@@ -92,11 +144,29 @@ mất kết nối giữa chừng, job dừng và giữ checkpoint hiện có. M�
 để tránh hai runner cùng ghi một bộ kết quả. Container tự thoát khi quét xong;
 nếu vẫn còn sample `failed`, lệnh trả mã lỗi khác 0.
 
+Runner đối chiếu model, tên/đối số slicing và phương pháp attribution với cả
+index lẫn file kết quả; cấu hình không khớp sẽ báo lỗi trước khi ghi đè.
+Sample mới lưu `trajectory_sha256`; nội dung thay đổi sẽ được chạy lại.
+Checkpoint cũ chưa có fingerprint được đối chiếu với bộ 476 trajectory đã
+xác nhận trong cache 4o-mini. Sample cũ không có dữ liệu tham chiếu sẽ được
+chạy lại, thay vì mặc nhiên coi là đã hoàn tất.
+
 CLI nhận tên model, tùy chọn `--url` và `--dryrun`. URL mặc định là
 `http://localhost:11434`. Context được chọn theo model: Qwen `32768`, DeepSeek
 `131072`, GLM `202752`; model khác dùng `32768`. Context lớn cần thêm VRAM.
 Tên model phải khớp chính xác với model có trong Ollama. Chạy thật luôn kiểm
 tra model có dùng GPU trước khi xử lý sample.
+
+Cần Ollama **0.12.6 trở lên**. Runner gửi `truncate=false` và `shift=false`
+để prompt quá dài được báo lỗi thay vì âm thầm cắt ngữ cảnh; lỗi này được lưu
+thành `token_limit_exceeded`. Nếu image Ollama trên host quá cũ, cập nhật bằng
+`docker pull ollama/ollama` trước khi dùng `run-with-gpu.sh`.
+
+Chi phí bao gồm cả lượt gọi model để sửa JSON (tối đa một lần). Runner ưu tiên
+usage metadata, rồi số liệu trong response metadata. Nếu server vẫn không
+cung cấp đủ số token, prediction tiếp tục được lưu nhưng
+`usage_missing_calls > 0`; token tổng lúc đó chỉ gồm phần đo được, không nên
+coi là tổng chi phí đầy đủ khi tổng hợp nghiên cứu.
 
 ## Dữ liệu và Git LFS
 

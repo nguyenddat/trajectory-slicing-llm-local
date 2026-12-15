@@ -52,6 +52,7 @@ class StepByStepMethod(FailureAttributionMethod):
             "input_tokens": 0,
             "output_tokens": 0,
             "cached_tokens": 0,
+            "usage_missing_calls": 0,
         }
         behaviors = trajectory.behaviors
         if not behaviors:
@@ -150,7 +151,7 @@ class StepByStepMethod(FailureAttributionMethod):
                 ),
             )
             for key in total_cost:
-                total_cost[key] += cost[key]
+                total_cost[key] += cost.get(key, 0)
 
             if response["error_found"]:
                 return FailureAttributionOutput(

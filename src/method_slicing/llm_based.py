@@ -18,6 +18,7 @@ class LlmBasedSlicing(SlicingMethod):
             "input_tokens": 0,
             "output_tokens": 0,
             "cached_tokens": 0,
+            "usage_missing_calls": 0,
         }
 
     def slice(self, trajectory: List[AgentBehavior]) -> List[List[AgentBehavior]]:
@@ -26,6 +27,7 @@ class LlmBasedSlicing(SlicingMethod):
             "input_tokens": 0,
             "output_tokens": 0,
             "cached_tokens": 0,
+            "usage_missing_calls": 0,
         }
         if not trajectory:
             return []

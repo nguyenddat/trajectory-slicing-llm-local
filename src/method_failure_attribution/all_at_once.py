@@ -29,6 +29,7 @@ class AllAtOnceMethod(FailureAttributionMethod):
             "input_tokens": 0,
             "output_tokens": 0,
             "cached_tokens": 0,
+            "usage_missing_calls": 0,
         }
         if not trajectory.behaviors:
             self.last_slices = []
@@ -85,7 +86,7 @@ class AllAtOnceMethod(FailureAttributionMethod):
                 ),
             )
             for key in total_cost:
-                total_cost[key] += cost[key]
+                total_cost[key] += cost.get(key, 0)
 
             pred_step_index = response["pred_step_index"]
             if pred_step_index == -1:

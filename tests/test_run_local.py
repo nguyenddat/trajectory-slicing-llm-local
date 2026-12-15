@@ -92,12 +92,12 @@ class LocalRunnerTests(unittest.TestCase):
             root = Path(directory)
             results = root / "outputs/experiments/e001_latency_accuracy_tradeoff/test/predictions"
             results.mkdir(parents=True)
-            entry = {"file": "c99_bow_rank5_min3__all_at_once.json", "model": "test", "slicing_parameters": params}
+            entry = {"file": "c99_bow_rank5_min3__all_at_once.json", "model": "test", "slicing": "c99_bow_rank5_min3", "slicing_parameters": params, "attribution": "all_at_once"}
             (results / "index.json").write_text(json.dumps({"configs": {"c99_bow_rank5_min3__all_at_once": entry}}), encoding="utf-8")
             result_path = results / entry["file"]
             saved_samples = {
-                "test:0": {"status": "complete", "prediction": prediction.model_dump()},
-                "test:1": {"status": "token_limit_exceeded", "context_length": 32768},
+                "test:0": {"status": "complete", "prediction": prediction.model_dump(), "trajectory_sha256": run_local.trajectory_fingerprint(trajectory)},
+                "test:1": {"status": "token_limit_exceeded", "context_length": 32768, "trajectory_sha256": run_local.trajectory_fingerprint(trajectory)},
                 "test:2": {"status": "failed"},
             }
             result_path.write_text(json.dumps({"config": entry, "samples": saved_samples}), encoding="utf-8")
@@ -133,13 +133,13 @@ class LocalRunnerTests(unittest.TestCase):
             root = Path(directory)
             results = root / "outputs/experiments/e001_latency_accuracy_tradeoff/test/predictions"
             results.mkdir(parents=True)
-            entry = {"file": "baseline.json", "model": "test"}
+            entry = {"file": "baseline.json", "model": "test", "slicing": "no_slicing", "slicing_parameters": {}, "attribution": "step_by_step"}
             (results / "index.json").write_text(json.dumps({"configs": {
                 "no_slicing__step_by_step": entry,
                 "llm_based__all_at_once": {"file": "obsolete-missing.json", "model": "test"},
             }}), encoding="utf-8")
             (results / "baseline.json").write_text(json.dumps({"config": entry, "samples": {
-                key: {"status": "complete", "prediction": {}},
+                key: {"status": "complete", "prediction": {}, "trajectory_sha256": run_local.trajectory_fingerprint(trajectory)},
             }}), encoding="utf-8")
             before = {p: p.read_bytes() for p in results.iterdir()}
             output = io.StringIO()
@@ -165,6 +165,39 @@ class LocalRunnerTests(unittest.TestCase):
         sample = {"status": "token_limit_exceeded", "context_length": 32768}
         self.assertFalse(run_local.should_run(sample, 32768))
         self.assertTrue(run_local.should_run(sample, 65536))
+
+    def test_resume_checks_fingerprint_before_skipping_complete_or_token_limit(self):
+        for status in ("complete", "token_limit_exceeded"):
+            sample = {"status": status, "prediction": {}, "context_length": 32768, "trajectory_sha256": "old"}
+            self.assertTrue(run_local.should_run(sample, 32768, "new"))
+            self.assertFalse(run_local.should_run(sample, 32768, "old"))
+        legacy = {"status": "complete", "prediction": {}}
+        self.assertFalse(run_local.should_run(legacy, 32768, "known", "known"))
+        self.assertTrue(run_local.should_run(legacy, 32768, "changed", "known"))
+        self.assertTrue(run_local.should_run(legacy, 32768, "unknown"))
+
+    def test_checkpoint_setting_mismatch_is_rejected_before_gpu_or_writes(self):
+        expected = {"model": "test", "slicing": "no_slicing", "slicing_parameters": {}, "attribution": "step_by_step"}
+        for field, value in (("model", "other"), ("slicing", "other"), ("slicing_parameters", {"max_steps_per_slice": 99}), ("attribution", "all_at_once")):
+            with self.subTest(field=field), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                results = root / "outputs/experiments/e001_latency_accuracy_tradeoff/test/predictions"
+                results.mkdir(parents=True)
+                entry = {**expected, field: value, "file": "baseline.json"}
+                index = results / "index.json"
+                index.write_text(json.dumps({"configs": {"no_slicing__step_by_step": entry}}), encoding="utf-8")
+                original = index.read_bytes()
+                with (
+                    patch.object(run_local, "PROJECT_ROOT", root),
+                    patch.object(run_local, "load_samples", return_value=[]),
+                    patch.object(run_local, "check_gpu") as gpu,
+                    patch.object(sys, "argv", ["run_local.py", "test"]),
+                    contextlib.redirect_stdout(io.StringIO()),
+                ):
+                    with self.assertRaisesRegex(ValueError, "mismatched"):
+                        run_local.main()
+                    gpu.assert_not_called()
+                self.assertEqual(index.read_bytes(), original)
 
     def test_prediction_is_evaluated_saved_and_resumed(self):
         trajectory = Trajectory(

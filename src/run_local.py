@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 import httpx
+from openai import APIError
 
 SRC_DIR = Path(__file__).resolve().parent
 if str(SRC_DIR) not in sys.path:
@@ -64,6 +65,15 @@ DEFAULT_CONTEXT_LENGTHS = {
     "deepseek-r1:32b": 131072,
     "glm-4.7-flash:q8_0": 202752,
 }
+GPT_4O_MINI_MODELS = {
+    "openai/gpt-4o-mini-2024-07-18", "openai/gpt-4o-mini",
+    "gpt-4o-mini-2024-07-18", "gpt-4o-mini",
+}
+GPT_4O_MINI_REMAINING = {
+    f"fixed_step_{direction}_{steps}"
+    for direction in ("centered", "past", "future")
+    for steps in (5, 7, 9, 11, 13)
+}
 ALL_AT_ONCE_SLICING_CONFIGS = [
     ("no_slicing", None, {}),
 ] + [
@@ -109,15 +119,18 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def run_configs(model_name: str):
+def run_configs(model_name: str, *, openai_api: bool = False):
+    mini = openai_api and model_name in GPT_4O_MINI_MODELS
+    all_at_once = [] if mini else ALL_AT_ONCE_SLICING_CONFIGS
     return [
         (name, cls, {"model_name": model_name} if name == "llm_based" else params,
          "all_at_once", AllAtOnceMethod)
-        for name, cls, params in ALL_AT_ONCE_SLICING_CONFIGS
-        if name in ALL_AT_ONCE_BACKLOG.get(model_name, set())
+        for name, cls, params in all_at_once
+        if openai_api or name in ALL_AT_ONCE_BACKLOG.get(model_name, set())
     ] + [
         (name, cls, params, "step_by_step", StepByStepMethod)
         for name, cls, params in STEP_BY_STEP_SLICING_CONFIGS
+        if not mini or name in GPT_4O_MINI_REMAINING
     ]
 
 
@@ -130,6 +143,11 @@ def wait_for_model(model_name: str, url: str) -> None:
                 response.raise_for_status()
                 available = {item["name"] for item in response.json()["models"]}
                 if model_name in available:
+                    version_response = client.get("/api/version")
+                    version_response.raise_for_status()
+                    version = re.match(r"(\d+)\.(\d+)\.(\d+)", version_response.json().get("version", ""))
+                    if version is None or tuple(map(int, version.groups())) < (0, 12, 6):
+                        raise RuntimeError("Ollama >= 0.12.6 is required to reject context overflow without truncation")
                     return
                 raise ValueError(
                     f"Ollama model {model_name!r} is not installed at {url}. "
@@ -170,12 +188,22 @@ def read_json(path: Path, default: dict) -> dict:
     return value
 
 
-def should_run(sample: dict | None, context_length: int) -> bool:
+def should_run(sample: dict | None, context_length: int | None, fingerprint: str | None = None, legacy_fingerprint: str | None = None) -> bool:
     if not isinstance(sample, dict):
         return True
+    if fingerprint is not None and sample.get("trajectory_sha256", legacy_fingerprint) != fingerprint:
+        return True
     if sample.get("status") == "token_limit_exceeded":
-        return sample.get("context_length", 0) < context_length
+        return context_length is not None and (sample.get("context_length") or 0) < context_length
     return not (sample.get("status") == "complete" and isinstance(sample.get("prediction"), dict))
+
+
+def validate_checkpoint_config(saved: dict, expected: dict, path: Path) -> None:
+    if not isinstance(saved, dict):
+        raise ValueError(f"Invalid config in checkpoint {path}")
+    for key in ("model", "slicing", "slicing_parameters", "attribution"):
+        if saved.get(key) != expected[key]:
+            raise ValueError(f"Checkpoint {path} has mismatched {key}; refusing to mix experiment settings")
 
 
 def trajectory_fingerprint(trajectory: Trajectory) -> str:
@@ -212,6 +240,7 @@ def is_token_limit_error(error: dict) -> bool:
             "context_length_exceeded", "maximum context length", "token limit exceeded",
             "token count", "too many tokens", "input token limit", "request too large",
             "exceeds the available context size", "prompt is longer than the context length",
+            "input length exceeds", "exceeds context length", "context window exceeded",
         )
     )
 
@@ -240,6 +269,8 @@ def check_gpu(model_name: str, url: str, context_length: int) -> None:
                 "model": model_name,
                 "prompt": "OK",
                 "stream": False,
+                "truncate": False,
+                "shift": False,
                 "options": {"num_ctx": context_length, "num_predict": 1},
             },
         )
@@ -346,11 +377,17 @@ def _write_json_atomic(path: Path, value: dict) -> None:
 
 def main() -> None:
     args = parse_args()
-    model_name = args.model
-    context_length = DEFAULT_CONTEXT_LENGTHS.get(model_name, 32768)
+    run_experiment(args.model, args.url, dryrun=args.dryrun)
+
+
+def run_experiment(model_name: str, url: str, *, openai_api: bool = False, dryrun: bool = False) -> None:
+    context_length = None if openai_api else DEFAULT_CONTEXT_LENGTHS.get(model_name, 32768)
     model_dir = re.sub(r"[^A-Za-z0-9._-]+", "-", model_name).strip("-.")
     if not model_dir:
         raise ValueError("Model tag cannot be converted to an output directory")
+    if openai_api:
+        endpoint_id = hashlib.sha256(url.rstrip("/").encode()).hexdigest()[:12]
+        model_dir = f"openai-{model_dir}-{endpoint_id}"
     results_dir = (
         PROJECT_ROOT / "outputs" / "experiments" / "e001_latency_accuracy_tradeoff"
         / model_dir / "predictions"
@@ -361,23 +398,27 @@ def main() -> None:
         raise FileNotFoundError(f"Missing checkpoint index {index_path}; existing result files need their index")
     print("Reading datasets and checkpoints...", flush=True)
     samples = load_samples()
+    fingerprints = {key: trajectory_fingerprint(trajectory) for _, _, trajectory, key in samples}
+    legacy_samples = load_slice_cache("c99_bow_rank5_min3", {"tokenizer": "bow", "rank_window": 5, "min_slice_steps": 3})
     manifest = read_json(index_path, {"version": 1, "configs": {}})
     if not isinstance(manifest.get("configs"), dict):
         raise ValueError(f"Invalid config manifest: {index_path}")
-    configs = run_configs(model_name)
-    active_entries = [
-        manifest["configs"][config_id]
-        for name, _, _, attribution, _ in configs
-        if (config_id := f"{name}__{attribution}") in manifest["configs"]
-    ]
-    if any(entry.get("model") != model_name for entry in active_entries):
-        raise ValueError(f"Output directory {results_dir} contains results for another model")
-    for entry in active_entries:
+    configs = run_configs(model_name, openai_api=openai_api)
+    previous = {}
+    if openai_api and model_name in GPT_4O_MINI_MODELS:
+        previous = json.loads((PROJECT_ROOT / "data/gpt-4o-mini-2024-07-18.json").read_text(encoding="utf-8"))
+    for name, _, params, attribution, _ in configs:
+        entry = manifest["configs"].get(f"{name}__{attribution}")
+        if entry is None:
+            continue
+        validate_checkpoint_config(entry, {
+            "model": model_name, "slicing": name, "slicing_parameters": params, "attribution": attribution,
+        }, index_path)
         if not (results_dir / entry["file"]).is_file():
             raise FileNotFoundError(
                 f"Missing result file {results_dir / entry['file']}; checkpoint is incomplete"
             )
-    if not args.dryrun:
+    if not dryrun:
         results_dir.mkdir(parents=True, exist_ok=True)
         if sys.platform != "win32":
             import fcntl
@@ -387,8 +428,9 @@ def main() -> None:
                 fcntl.flock(lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError as error:
                 raise RuntimeError(f"Another runner is writing to {results_dir}") from error
-        check_gpu(model_name, args.url, context_length)
-        configure_ollama(args.url, context_length)
+        if not openai_api:
+            check_gpu(model_name, url, context_length)
+            configure_ollama(url, context_length)
     failed_samples = 0
     total_pending = 0
 
@@ -410,14 +452,19 @@ def main() -> None:
         result = read_json(result_path, {"config": config_entry, "samples": {}})
         if not isinstance(result.get("config"), dict) or not isinstance(result.get("samples"), dict):
             raise ValueError(f"Invalid result checkpoint: {result_path}")
-        if result["config"].get("model") != model_name:
-            raise ValueError(f"Result file {result_path} belongs to another model")
+        validate_checkpoint_config(result["config"], config_entry, result_path)
+        for key, saved in previous.get(config_id, {}).items():
+            if saved["trajectory_sha256"] == fingerprints.get(key):
+                result["samples"].setdefault(key, saved)
 
         pending = []
         for source_name, index, trajectory, sample_key in samples:
             if sample_key not in result["samples"] and sample_key.replace("/", "\\") in result["samples"]:
                 sample_key = sample_key.replace("/", "\\")
-            if should_run(result["samples"].get(sample_key), context_length):
+            fingerprint = fingerprints[sample_key.replace("\\", "/")]
+            legacy = legacy_samples.get(sample_key.replace("\\", "/"), {})
+            legacy_fingerprint = legacy.get("trajectory_sha256") if isinstance(legacy, dict) else None
+            if should_run(result["samples"].get(sample_key), context_length, fingerprint, legacy_fingerprint):
                 pending.append((source_name, index, trajectory, sample_key))
         total_pending += len(pending)
         cached_ranges = {}
@@ -427,7 +474,7 @@ def main() -> None:
                 ranges = cached_slice_ranges(slice_cache, sample_key, trajectory, bool(params.get("extra_context")))
                 if ranges is not None:
                     cached_ranges[sample_key] = ranges
-        if args.dryrun:
+        if dryrun:
             print(f"{config_id}: {len(samples) - len(pending)} already done, {len(pending)} pending, {len(cached_ranges)} slices cached", flush=True)
             continue
         if not pending:
@@ -452,7 +499,10 @@ def main() -> None:
         for position, (source_name, index, trajectory, sample_key) in enumerate(pending, start=already_done + 1):
             print(f"{config_id}: starting {position}/{len(samples)} {sample_key}", flush=True)
             started_at = time.monotonic()
-            sample = {"source": source_name, "index": index, "context_length": context_length}
+            sample = {
+                "source": source_name, "index": index, "context_length": context_length,
+                "trajectory_sha256": fingerprints[sample_key.replace("\\", "/")],
+            }
             try:
                 if attribution_name == "all_at_once":
                     sample["slice_cache_used"] = sample_key in cached_ranges
@@ -463,10 +513,13 @@ def main() -> None:
                 sample["metrics"] = eval(trajectory, prediction, index)
                 sample["status"] = "complete"
             except Exception as error:  # Isolate and save each sample failure.
-                if is_service_error(error):
-                    raise RuntimeError(f"Ollama stopped serving {model_name}; checkpoint preserved") from error
                 error_info = {"type": type(error).__name__, "message": str(error)}
-                sample["status"] = "token_limit_exceeded" if is_token_limit_error(error_info) else "failed"
+                if openai_api and getattr(error, "status_code", None) in {401, 402, 403, 429}:
+                    raise RuntimeError(f"API request failed (HTTP {error.status_code}), checkpoint preserved") from None
+                token_limit_exceeded = getattr(error, "status_code", None) == 413 or is_token_limit_error(error_info)
+                if not token_limit_exceeded and (isinstance(error, APIError) or is_service_error(error)):
+                    raise RuntimeError(f"Model service failed for {model_name}, checkpoint preserved") from error
+                sample["status"] = "token_limit_exceeded" if token_limit_exceeded else "failed"
                 sample["prediction"] = None
                 sample["metrics"] = {"step_accuracy": 0, "agent_accuracy": 0} if sample["status"] == "token_limit_exceeded" else None
                 sample["error"] = error_info
@@ -487,7 +540,7 @@ def main() -> None:
         failed_samples += sum(sample.get("status") == "failed" for sample in result["samples"].values())
         print(f"Saved {len(pending)} samples to {result_path}")
 
-    if args.dryrun:
+    if dryrun:
         print(f"Total: {total_pending} pending model/config/sample runs")
         return
     if failed_samples:
